@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Eesti Vabadussõja Simulatsioon</title>
+<meta name="description" content="Tasuta taktikamäng Eesti Vabadussõjast 1918–1920. Kümme lahingut, kaks poolt ja Tartu rahu kõnelused. Veebis, Windowsis ja Androidis.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://serpent6dev-del.github.io/eesti-vabadussoja-simulatsioon/">
+<meta property="og:title" content="Eesti Vabadussõja Simulatsioon">
+<meta property="og:description" content="Tasuta taktikamäng Eesti Vabadussõjast 1918–1920. Kümme lahingut, kaks poolt ja Tartu rahu kõnelused.">
+<meta property="og:image" content="https://serpent6dev-del.github.io/eesti-vabadussoja-simulatsioon/pildid/jagamine.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="mang/icons/icon-192.png">
+<style>
+:root{--bg:#0f120c;--field:#191d13;--ink:#ece6cf;--soft:#b5b096;--brass:#d8b45a;--line:#3a3d2a;--blue:#3f82d0;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html[lang=et] .en,html[lang=en] .et{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Bahnschrift,"DIN Alternate","Roboto Condensed","Segoe UI",system-ui,sans-serif}
+a{color:var(--brass)}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance}
+.in{max-width:1160px;margin:0 auto;padding:0 20px}
+.hero{position:relative;min-height:min(86vh,800px);display:flex;flex-direction:column;background:#141a26 url(pildid/rong.webp) 64% 38%/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,12,18,.55),transparent 30%,rgba(9,12,18,.15) 45%,var(--bg) 98%)}
+.hero>*{position:relative}
+.top{display:flex;justify-content:flex-end;gap:8px;padding-top:16px;width:100%}
+.top button{min-height:44px;padding:0 16px;font:inherit;font-size:15px;color:var(--ink);background:rgba(15,18,12,.72);border:1px solid var(--line);border-radius:3px;cursor:pointer}
+.top button[aria-pressed=true]{border-color:var(--brass);color:var(--brass)}
+.say{margin-top:auto;width:100%;padding-bottom:34px}
+h1{font-size:clamp(38px,7.2vw,78px);font-weight:700;max-width:12ch;text-shadow:0 2px 18px rgba(0,0,0,.65)}
+.say p{max-width:54ch;font-size:19px;margin:14px 0 22px;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+.go a{display:flex;flex-direction:column;justify-content:center;min-height:62px;padding:9px 24px;color:var(--ink);background:rgba(25,29,19,.94);border:1px solid #5a5a3c;border-radius:3px;text-decoration:none;font-weight:700;font-size:19px;line-height:1.25}
+.go a small{font-weight:400;font-size:14px;color:var(--soft)}
+.go a.main{background:var(--brass);border-color:var(--brass);color:#15160c}
+.go a.main small{color:#3b3417}
+.go a:hover{filter:brightness(1.12)}
+.beta{background:#1c3f66;padding:15px 0}
+.beta p{margin:0;max-width:100ch}
+.beta a{color:#fff}
+.shots{padding:64px 0 10px;display:grid;gap:60px}
+.shot{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:32px;align-items:center}
+.shot:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.9fr)}
+.shot:nth-child(even) img{order:2}
+.shot img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+h2{font-size:clamp(27px,3.4vw,40px);margin-bottom:12px}
+.shot p{margin:0;color:var(--soft)}
+.how{background:var(--field);margin-top:64px;padding:54px 0 58px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:34px;margin-top:22px}
+h3{font-size:21px;color:var(--brass);margin-bottom:8px}
+.cols p{margin:0 0 10px}
+.yr{white-space:nowrap}
+footer{padding:34px 0 48px;color:var(--soft);font-size:15px}
+footer p{margin:0 0 8px}
+@media(max-width:760px){.shot,.shot:nth-child(even){grid-template-columns:minmax(0,1fr);gap:16px}.shot:nth-child(even) img{order:0}.go a{flex:1 1 100%}.hero{min-height:88vh;background-position:68% 0;background-size:auto 72%;background-color:#0f120c}.hero::before{background:linear-gradient(180deg,rgba(9,12,18,.45),transparent 25%,var(--bg) 70%)}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="in top"><button type="button" data-l="et" aria-pressed="true">Eesti</button><button type="button" data-l="en" aria-pressed="false">English</button></div>
+  <div class="in say">
+    <h1><span class="et">Eesti Vabadussõja Simulatsioon</span><span class="en">Estonian War of Independence Simulation</span></h1>
+    <p class="et">Tasuta taktikamäng aastatest <span class="yr">1918–1920</span>. Juhi kümmet lahingut kummalt poolt tahes, Narvast Võnnuni, ja pea lõpuks Tartus rahukõnelusi.</p>
+    <p class="en">A free tactics game about the years <span class="yr">1918–1920</span>. Command ten battles from either side, from Narva to Võnnu, and then hold the peace talks in Tartu.</p>
+    <nav class="go">
+      <a class="main" href="mang/"><span class="et">Mängi veebis</span><span class="en">Play in the browser</span><small><span class="et">Midagi ei ole vaja paigaldada</span><span class="en">No installation</span></small></a>
+      <a href="https://github.com/serpent6dev-del/eesti-vabadussoja-simulatsioon/releases/latest/download/EestiVabadussojaSimulatsioon.exe">Windows<small>6.8 MB · Windows 10, 11</small></a>
+      <a href="https://github.com/serpent6dev-del/eesti-vabadussoja-simulatsioon/releases/latest/download/EestiVabadussojaSimulatsioon.apk">Android<small>2.6 MB · <span class="et">telefon ja tahvel</span><span class="en">phone and tablet</span></small></a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="beta"><div class="in">
+    <p class="et"><b>See on prooviversioon.</b> Ajaloolane ei ole kõiki tekste üle vaadanud ja mõni lahing võib olla liiga kerge või liiga raske. Kui leiad vea, kirjuta: <a href="mailto:serpent6dev@gmail.com">serpent6dev@gmail.com</a></p>
+    <p class="en"><b>This is a beta version.</b> No historian has checked all the texts, and some battles can be too easy or too hard. If you find an error, write to: <a href="mailto:serpent6dev@gmail.com">serpent6dev@gmail.com</a></p>
+  </div></section>
+  <div class="in shots">
+    <section class="shot"><img src="pildid/kaart.webp" width="1280" height="720" alt="Sõjakaart: Paju lahingu neljas etapp / The war map: phase 4 of the Battle of Paju">
+      <div><h2><span class="et">Kogu sõda ühel kaardil</span><span class="en">The whole war on one map</span></h2>
+      <p class="et">Vali lahing kaardilt ja vaata enne mängimist etappide kaupa, mis seal päriselt juhtus: üksused, liikumised ja allikad.</p>
+      <p class="en">Choose a battle on the map. Before you play, see what really happened there, phase by phase: the units, the movements and the sources.</p></div></section>
+    <section class="shot"><img src="pildid/lahing.webp" width="1280" height="720" alt="Võnnu lahing 21. juunil 1919 / The Battle of Võnnu, 21 June 1919">
+      <div><h2><span class="et">Käsud viib kohale käskjalg</span><span class="en">A runner carries your orders</span></h2>
+      <p class="et">Juhi jalaväge, kuulipildujaid, suurtükke ja soomusronge. Kahur vajab vaatlejat, rong vajab rööpaid ja käsk jõuab kaugele üksusele viivitusega.</p>
+      <p class="en">Command infantry, machine guns, artillery and armoured trains. A gun needs an observer, a train needs track, and an order reaches a distant unit with a delay.</p></div></section>
+    <section class="shot"><img src="pildid/rahu.webp" width="1280" height="720" alt="Tartu rahu kõnelused, esimene peatükk / The peace talks of Tartu, chapter 1">
+      <div><h2><span class="et">Tartu rahu on sinu kätes</span><span class="en">The peace of Tartu is in your hands</span></h2>
+      <p class="et">Otsusta Eesti delegatsiooni eest kümnes peatükis. Valel valikul on tagajärg ja kõnelused võivad ka läbi kukkuda.</p>
+      <p class="en">Decide for the Estonian delegation in ten chapters. A wrong choice has a consequence, and the talks can fail.</p></div></section>
+  </div>
+  <section class="how"><div class="in">
+    <h2><span class="et">Paigaldamine</span><span class="en">Installation</span></h2>
+    <div class="cols">
+      <div><h3>Windows</h3>
+        <p class="et">Laadi fail alla ja tee sellel topeltklõps. Windows hoiatab tundmatu väljaandja eest, sest failil ei ole ostetud allkirja. Vali „Lisateave“ ja „Käivita ikkagi“.</p>
+        <p class="en">Download the file and double-click it. Windows warns about an unknown publisher, because the file has no paid signature. Select “More info” and “Run anyway”.</p></div>
+      <div><h3>Android</h3>
+        <p class="et">Laadi fail alla ja ava see. Android küsib luba paigaldada rakendus sellest allikast. Hoia seadet mängides külili.</p>
+        <p class="en">Download the file and open it. Android asks for permission to install an app from this source. Hold the device sideways when you play.</p></div>
+      <div><h3><span class="et">iPhone, Mac, Linux</span><span class="en">iPhone, Mac, Linux</span></h3>
+        <p class="et">Mängi veebis. Neil seadmetel ei ole mängu veel proovitud.</p>
+        <p class="en">Play in the browser. The game has not been tested on these devices yet.</p></div>
+      <div><h3><span class="et">Sinu andmed</span><span class="en">Your data</span></h3>
+        <p class="et">Kontot ega reklaami ei ole. Mäng küsib ühe korra, kas see tohib saata mängustatistikat. Enne Jah-vastust ei saada see midagi. Täpsem info on mängus nupu „Privaatsus“ all.</p>
+        <p class="en">There is no account and no advertisement. The game asks one time if it may send play statistics. It sends nothing before you say Yes. The button “Privacy” in the game has the details.</p></div>
+    </div>
+  </div></section>
+</main>
+<footer><div class="in">
+  <p><span class="et">Versioon 2026-12-16</span><span class="en">Version 2026-12-16</span> · <a href="https://github.com/serpent6dev-del/eesti-vabadussoja-simulatsioon/releases"><span class="et">Kõik failid</span><span class="en">All files</span></a> · <a href="LITSENTSID.txt"><span class="et">Litsentsid</span><span class="en">Licences</span></a></p>
+  <p class="et">Kaardid: © OpenStreetMapi kaastöölised (ODbL). Foto kolmandal pildil: Asutava Kogu avamine, 23. aprill 1919, autor teadmata, Wikimedia Commons.</p>
+  <p class="en">Maps: © OpenStreetMap contributors (ODbL). Photo in the third picture: the opening of the Constituent Assembly, 23 April 1919, author unknown, Wikimedia Commons.</p>
+</div></footer>
+<script>{
+  const root = document.documentElement, buttons = [...document.querySelectorAll('[data-l]')];
+  const names = { et: 'Eesti Vabadussõja Simulatsioon', en: 'Estonian War of Independence Simulation' };
+  const set = l => {
+    root.lang = l;
+    document.title = names[l];
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.l === l));
+  };
+  for (const b of buttons) b.addEventListener('click', () => set(b.dataset.l));
+  set(location.hash === '#en' || (location.hash !== '#et' && !/^et\b/i.test(navigator.language || '')) ? 'en' : 'et');
+}</script>
+</body>
+</html>

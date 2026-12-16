@@ -1,0 +1,40 @@
+{
+  "name": "Eesti Vabadussõja Simulatsioon",
+  "short_name": "Vabadussõda",
+  "description": "Reaalajas taktikamäng Eesti Vabadussõjast 1918–1920. Estonian War of Independence Simulation: real-time tactics, 1918–1920. Serpent 6 Dev.",
+  "lang": "et",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "orientation": "landscape",
+  "background_color": "#000000",
+  "theme_color": "#16180f",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
