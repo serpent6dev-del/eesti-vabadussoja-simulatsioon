@@ -1,5 +1,5 @@
-// Eesti Vabadussõja Simulatsioon service worker — build f4dc77626b
-const MINE = 'evs-', CACHE = MINE + 'f4dc77626b';
+// Eesti Vabadussõja Simulatsioon service worker — build c8b372894f
+const MINE = 'evs-', CACHE = MINE + 'c8b372894f';
 const FILES = ["./","./index.html","./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png"];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
 // delete the old copies of this game only: another game on the same web origin has its own

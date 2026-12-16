@@ -754,7 +754,7 @@ button{font-family:var(--font);color:var(--ink);cursor:pointer}
   <div id="scr-vs-peace" class="screen hidden"><div id="pc-bg" aria-hidden="true"></div><div id="vs-peace"></div></div>
   <div id="rotate-hint" class="hidden"><div class="ph"></div><div>Please rotate your device<br><small style="color:var(--ink2)">Landscape works best</small></div><button class="btn sm" id="rot-ok">Play anyway</button></div>
 </div>
-<script>window.WSZ_BUILD = {"game":"vs","test":false,"stamp":"2026-12-16 21:25","stats":{"url":"https://script.google.com/macros/s/AKfycbxH54RervLMGeGIwHa9Jw0lzpweIzuDgK1d-l5Wd1uEiLXVwsvWR4iZR8gIfbsuBAaz/exec","contact":"serpent6dev@gmail.com"}};</script>
+<script>window.WSZ_BUILD = {"game":"vs","test":false,"stamp":"2026-12-16 21:48","stats":{"url":"https://script.google.com/macros/s/AKfycbxH54RervLMGeGIwHa9Jw0lzpweIzuDgK1d-l5Wd1uEiLXVwsvWR4iZR8gIfbsuBAaz/exec","contact":"serpent6dev@gmail.com"}};</script>
 <script>/* src/product.js */
 'use strict';
 /* The two games of this repository (DEC-072): one engine, two products.
@@ -81539,7 +81539,7 @@ ${sections}
   addEventListener('appinstalled', function () { ev = null; b.style.display = 'none'; });
   b.addEventListener('click', function () { if (!ev) return; ev.prompt(); ev.userChoice.finally(function () { ev = null; b.style.display = 'none'; }); });
   // an installed app can stay in memory for days: look for a newer build and offer it on the main menu (never in a battle)
-  var BUILD = 'f4dc77626b', upd = null, u = document.getElementById('pwa-update');
+  var BUILD = 'c8b372894f', upd = null, u = document.getElementById('pwa-update');
   function check() {
     fetch('version.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (v) {
       if (v && v.build && v.build !== BUILD) upd = v.build;
