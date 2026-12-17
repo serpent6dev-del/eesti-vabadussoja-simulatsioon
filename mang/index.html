@@ -101,8 +101,9 @@ button{font-family:var(--font);color:var(--ink);cursor:pointer}
 #minimap{width:100%;height:100%;display:block;cursor:crosshair}
 #selpanel{flex:1 1 auto;min-height:calc(var(--u)*1.9);max-width:620px;padding:8px 10px;display:flex;gap:10px;align-items:stretch;font-size:clamp(11px,1.6vmin,14px)}
 #selpanel.empty{opacity:.0;pointer-events:none}
-.portrait{flex:0 0 calc(var(--u)*2.1);background:radial-gradient(ellipse at 50% 60%,#4d5341,#22251c);border:1px solid var(--edge);display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:2px}
-.portrait canvas{width:92%;height:auto;max-height:94%;object-fit:contain}
+.portrait{flex:0 0 calc(var(--u)*2.1);background:radial-gradient(ellipse at 50% 60%,#4d5341,#22251c);border:1px solid var(--edge);position:relative;overflow:hidden;border-radius:2px}
+/* The portrait fits the card. It never sets the height of the card (DEC-057). */
+.portrait canvas{position:absolute;inset:3%;width:94%;height:94%;object-fit:contain}
 .sinfo{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}
 .sinfo .nm{font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sinfo .ty{color:var(--ink2);font-size:.85em}
@@ -119,6 +120,26 @@ button{font-family:var(--font);color:var(--ink);cursor:pointer}
 .mu .bar{height:4px}
 .mu.dm i{background:#e0c040!important}.mu.cr i{background:#e04a30!important}
 #cmdpanel{display:grid;grid-template-columns:repeat(4,var(--u));grid-auto-rows:var(--u);gap:5px;padding:6px;flex:0 0 auto}
+/* Touch screens (DEC-057): the unit card is a strip of two lines. A tap on the card opens the full card. The command panel has 2 rows. */
+.touch #cmdpanel{margin-left:auto}
+.touch #selpanel:not(.open){min-height:0;max-width:460px;padding:4px 14px 4px 8px;gap:8px}
+.touch #selpanel:not(.open) .portrait{flex-basis:calc(var(--u)*1.2)}
+.touch #selpanel:not(.open) .sinfo{display:grid;grid-template-columns:fit-content(60%) minmax(0,1fr);gap:3px 8px;align-items:center}
+.touch #selpanel:not(.open) .sinfo .nm{grid-row:1;grid-column:1}
+.touch #selpanel:not(.open) .sinfo .ty{display:none}
+.touch #selpanel:not(.open) .sinfo .st{grid-row:1;grid-column:2;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.touch #selpanel:not(.open) .sinfo .st::-webkit-scrollbar{display:none}
+.touch #selpanel:not(.open) .sinfo .st span{white-space:nowrap;flex:0 0 auto}
+.touch #selpanel:not(.open) .sinfo .bar{grid-column:1/-1;height:5px}
+.touch #selpanel:not(.open) .sinfo .bar.hp{grid-row:2}
+.touch #selpanel:not(.open) .sinfo .bar.am{grid-row:3}
+.touch #selpanel:not(.open) .multi{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;max-height:none;scrollbar-width:none}
+.touch #selpanel:not(.open) .multi::-webkit-scrollbar{display:none}
+.touch #selpanel:not(.open) .mu{flex:0 0 auto}
+.touch #selpanel.open .sinfo .ty{display:block}
+.touch #selpanel .more{position:absolute;right:3px;top:50%;transform:translateY(-50%);font-size:10px;line-height:1;color:var(--dim);pointer-events:none}
+.touch #selpanel .more::before{content:"▴"}
+.touch #selpanel.open .more::before{content:"▾"}
 #cmdpanel.empty{visibility:hidden}
 #cmdpanel .ib{width:var(--u);height:var(--u)}
 #tooltip{position:absolute;pointer-events:none;padding:6px 9px;font-size:12px;max-width:260px;z-index:20;background:rgba(20,22,16,.94);border:1px solid var(--edge);color:var(--ink);line-height:1.3}
@@ -224,6 +245,16 @@ button{font-family:var(--font);color:var(--ink);cursor:pointer}
 .row input[type=range]{flex:1;max-width:220px;accent-color:var(--brass)}
 .row select{background:#22251c;color:var(--ink);border:1px solid var(--edge);padding:6px 8px;font-family:var(--font);font-size:14px}
 .row input[type=checkbox]{width:20px;height:20px;accent-color:var(--brass)}
+.yesno{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.yesno .btn{text-align:center}
+/* on a low screen the text scrolls and the two answers stay in view */
+#ask-box .yesno{position:sticky;bottom:0;margin:10px -6px;padding:6px;background:#23271b;box-shadow:0 -10px 12px #23271b}#ask-box .yesno .btn{margin:0}
+.choice{display:flex;flex-wrap:wrap}
+.choice .btn.on{border-left-color:var(--brass);background:linear-gradient(180deg,rgba(110,92,46,.95),rgba(64,52,24,.95))}
+.rep-why{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 8px;margin:10px 0}
+#rep-bar{position:fixed;left:50%;bottom:calc(var(--u) + 24px + var(--sb));transform:translateX(-50%);z-index:45;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;width:max-content;max-width:92vw;padding:6px 12px;font-size:14px}
+#rep-bar .btn.sm{margin:0;padding:9px 12px;font-size:13px;letter-spacing:.06em}
+#upd-btn{position:fixed;right:calc(14px + var(--sr));bottom:calc(72px + var(--sb));z-index:40}
 .box p{font-size:13.5px;line-height:1.5;color:var(--ink2)}
 .keys{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:12.5px;color:var(--ink2);margin-top:8px}
 .keys b{color:var(--ink);font-weight:700}
@@ -308,8 +339,6 @@ button{font-family:var(--font);color:var(--ink);cursor:pointer}
 .vs-logo h1{font-size:clamp(36px,8.4vmin,80px);line-height:.96;white-space:nowrap}
 .vs-logo h1 .ex{padding-top:.06em;margin-top:-.08em}
 .menu-col .vs-langs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.vs-yesno{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
-.vs-yesno .btn{text-align:center}
 @media (max-width:560px){
   .vs-logo .sub{letter-spacing:.16em}
   #about-box .keys{grid-template-columns:minmax(76px,36%) 1fr}
@@ -712,6 +741,7 @@ button{font-family:var(--font);color:var(--ink);cursor:pointer}
       <button class="btn" id="p-restart">Restart<small>Restart this mission</small></button>
       <button class="btn" id="p-settings">Settings<small>Sound · graphics · controls</small></button>
       <button class="btn" id="p-help">Controls<small>How to play</small></button>
+      <button class="btn" id="p-report">Report a Problem<small>To the maker of the game</small></button>
       <button class="btn" id="p-quit">Quit Mission<small>Back to the campaign map</small></button>
     </div>
   </div>
@@ -729,13 +759,13 @@ button{font-family:var(--font);color:var(--ink);cursor:pointer}
       <div class="row"><span>Screen shake</span><input type="checkbox" id="s-shake"></div>
       <div class="row"><span>Place names on the map</span><input type="checkbox" id="s-names"></div>
       <div class="row"><span>Show FPS</span><input type="checkbox" id="s-fps"></div>
-      <div id="vs-stats-row"></div>
+      <div id="stats-row"></div>
       <button class="btn primary" id="s-close">Close<small>Save settings</small></button>
     </div>
   </div>
 
   <div id="scr-aar" class="screen hidden"><div class="panel aar" id="aar-box"></div></div>
-  <div id="scr-vs-ask" class="screen modal hidden"><div class="panel box" id="vs-ask-box"></div></div>
+  <div id="scr-ask" class="screen modal hidden"><div class="panel box" id="ask-box"></div></div>
   <div id="scr-about" class="screen modal hidden">
     <div class="panel box" id="about-box"></div>
   </div>
@@ -754,13 +784,13 @@ button{font-family:var(--font);color:var(--ink);cursor:pointer}
   <div id="scr-vs-peace" class="screen hidden"><div id="pc-bg" aria-hidden="true"></div><div id="vs-peace"></div></div>
   <div id="rotate-hint" class="hidden"><div class="ph"></div><div>Please rotate your device<br><small style="color:var(--ink2)">Landscape works best</small></div><button class="btn sm" id="rot-ok">Play anyway</button></div>
 </div>
-<script>window.WSZ_BUILD = {"game":"vs","test":false,"stamp":"2026-12-16 21:48","stats":{"url":"https://script.google.com/macros/s/AKfycbxH54RervLMGeGIwHa9Jw0lzpweIzuDgK1d-l5Wd1uEiLXVwsvWR4iZR8gIfbsuBAaz/exec","contact":"serpent6dev@gmail.com"}};</script>
+<script>window.WSZ_BUILD = {"game":"vs","test":false,"stamp":"2026-12-17 10:44","stats":{"url":"https://script.google.com/macros/s/AKfycbxH54RervLMGeGIwHa9Jw0lzpweIzuDgK1d-l5Wd1uEiLXVwsvWR4iZR8gIfbsuBAaz/exec","contact":"serpent6dev@gmail.com"}};Object.assign(WSZ_BUILD,{"at":784,"files":[["src/product.js",786],["src/util.js",840],["src/report.js",1192],["src/intro_img.js",1722],["src/models.js",1730],["src/sprites.js",4135],["src/rail.js",4578],["src/map.js",4757],["src/defs.js",6591],["src/nation.js",7898],["src/fx.js",8109],["src/c2.js",8737],["src/game.js",8859],["src/render.js",15432],["src/input.js",17050],["src/audio.js",17923],["src/vs/lang.js",21240],["src/vs/atlas_data.js",22267],["src/vs/atlas_detail.js",23645],["src/vs/atlas_map.js",32386],["src/vs/nations.js",32810],["src/vs/units.js",32920],["src/vs/models_1918.js",33257],["src/vs/commander.js",33601],["src/vs/module.js",33903],["src/vs/kit.js",34109],["src/vs/terrain/paju.js",34798],["src/vs/terrain/narva-1918.js",36377],["src/vs/terrain/kehra.js",38678],["src/vs/terrain/tartu.js",39733],["src/vs/terrain/utria.js",41816],["src/vs/terrain/spring-defence.js",45178],["src/vs/terrain/pskov.js",47272],["src/vs/terrain/vonnu.js",51815],["src/vs/terrain/krasnaya-gorka.js",54737],["src/vs/terrain/krivasoo.js",57532],["src/vs/scenarios/paju.js",58906],["src/vs/scenarios/narva1918.js",60014],["src/vs/scenarios/kehra.js",61415],["src/vs/scenarios/tartu.js",62221],["src/vs/scenarios/utria.js",63539],["src/vs/scenarios/petseri.js",64999],["src/vs/scenarios/pskov.js",66355],["src/vs/scenarios/vonnu.js",67906],["src/vs/scenarios/krasnaya_gorka.js",69230],["src/vs/scenarios/krivasoo.js",70618],["src/vs/aar.js",71970],["src/vs/peace_data.js",72027],["src/vs/peace_scenes.js",73216],["src/vs/peace_rules.js",75314],["src/vs/peace_img.js",75849],["src/vs/peace.js",75904],["src/vs/symbols.js",76496],["src/vs/warmap.js",76702],["src/vs/atlas.js",77363],["src/vs/mapstage.js",77822],["src/vs/home.js",78014],["src/vs/move.js",78217],["src/privacy.js",78260],["src/stats.js",78414],["src/consent.js",78599],["src/update.js",78711],["src/ui.js",78772],["src/vs/title.js",80460],["src/vs/help.js",81322],["src/vs/menu.js",81466],["src/main.js",81616]]});try{throw new Error()}catch(e){WSZ_BUILD.here=e.stack}</script>
 <script>/* src/product.js */
 'use strict';
 /* The two games of this repository (DEC-072): one engine, two products.
    Part 1 `vs`: Eesti Vabadussõja Simulatsioon (1918–1920), in Estonian and English. Part 2 `wsz`: Wir sind zurück! (1941), in English.
-   tools/build.js writes window.WSZ_BUILD = { game, test, stamp, stats } before this script. stats is the address of the play
-   statistics of Part 1 (DEC-074), only in a release. The development server has no WSZ_BUILD:
+   tools/build.js writes window.WSZ_BUILD = { game, test, stamp, stats } before this script. stats is the address for the play
+   statistics and the error reports (DEC-074, DEC-081), only in a release. The development server has no WSZ_BUILD:
    index.html is Part 2, and index.html?game=vs is Part 1.
    This script runs first. The tools read the same table with require(). */
 (() => {
@@ -1032,6 +1062,11 @@ window.WSZ = window.WSZ || {};
     for (let i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
     return out;
   };
+  // the language of the player. Only Part 1 has two
+  U.lang = () => WSZ.VSL?.get() || 'en';
+  U.esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  // a random number in hex that says nothing about the player or the device
+  U.random = bytes => Array.from(window.crypto.getRandomValues(new Uint8Array(bytes)), b => b.toString(16).padStart(2, '0')).join('');
   // the first part of the name of each record: one web origin can hold both games (DEC-072)
   const PRE = WSZ.GAME ? WSZ.GAME.store : 'wsz_';
   U.store = {
@@ -1153,6 +1188,536 @@ window.WSZ = window.WSZ || {};
     s = Math.max(0, Math.floor(s));
     return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
   };
+})(window.WSZ);
+
+</script>
+<script>/* src/report.js */
+'use strict';
+/* Error reports of both games (DEC-081). A report must let the maker find and repair the error without the player:
+   the error with its place in the source files, the device, the state of the game, the last steps of the player, and for a battle
+   a copy of the battle (the same data as a saved game) and a small picture of the map.
+   A report goes out by itself only after the player said Yes (src/consent.js). Without a Yes the game shows one button, and the
+   tap on it sends this one report. A report has no player number, no name and no text that the player wrote.
+   Without an address in the build (WSZ.GAME.stats) and on claude.ai nothing goes out.
+   This file loads early, so it also catches errors of the files after it. It looks up the other parts only when it needs them.
+   Stored on the device: `repq` (reports that wait for the network), `repseen` (sent today), `replive` (the battle that runs). */
+(WSZ => {
+  const U = WSZ.U;
+  const V = 1,
+    TRAIL = 80, // steps in a report
+    QUEUE = 12, // waiting reports
+    QUEUE_CHARS = 400000, // all waiting reports together: the browser gives about 5 million
+    PER_RUN = 12, // different errors in one run of the game
+    FILE_CHARS = 120000; // one attachment
+  // kinds. crash: the app ended in a battle without a normal end. player: the player pressed "Report a problem"
+  const KINDS = ['error', 'promise', 'caught', 'freeze', 'slow', 'crash', 'player'];
+  const REASONS = ['stuck', 'goal', 'look', 'text', 'slow', 'hard', 'easy', 'other'];
+  const SLOW_FPS = 12,
+    SLOW_FOR = 20, // s
+    FREEZE = 5, // s without a frame. More than a minute is a computer that slept
+    LIVE_EVERY = 5, // s
+    BAR = 40; // s: the question "send the report?" goes away
+
+  const STR = {
+    en: {
+      title: 'Report a problem',
+      lead: 'What is wrong? One tap sends the report.',
+      sends: 'The report holds the type of your device, your last moves in the game, a copy of the battle and a picture of the map. Your name is not in it.',
+      stuck: 'A unit does not move or obey',
+      goal: 'An objective does not count',
+      look: 'The picture is wrong',
+      text: 'A text is wrong',
+      slow: 'The game is slow',
+      hard: 'The battle is too hard',
+      easy: 'The battle is too easy',
+      other: 'Something else',
+      close: 'Close',
+      failed: 'The game had an error.',
+      send: 'Send report',
+      thanks: 'Report sent. Thank you!',
+      auto: 'The game had an error. A report was sent.',
+      later: 'No network. The report goes out later.'
+    },
+    et: {
+      title: 'Teata veast',
+      lead: 'Mis on valesti? Üks puudutus saadab teate.',
+      sends: 'Teates on sinu seadme tüüp, sinu viimased sammud mängus, lahingu koopia ja pilt kaardist. Sinu nime selles ei ole.',
+      stuck: 'Üksus ei liigu või ei täida käsku',
+      goal: 'Ülesanne ei lähe täidetuks',
+      look: 'Pilt on vale',
+      text: 'Tekst on vale',
+      slow: 'Mäng on aeglane',
+      hard: 'Lahing on liiga raske',
+      easy: 'Lahing on liiga kerge',
+      other: 'Midagi muud',
+      close: 'Sulge',
+      failed: 'Mängus tekkis viga.',
+      send: 'Saada veateade',
+      thanks: 'Teade saadetud. Aitäh!',
+      auto: 'Mängus tekkis viga. Veateade saadeti.',
+      later: 'Võrku ei ole. Teade läheb teele hiljem.'
+    }
+  };
+  const t = k => STR[U.lang()][k];
+  const cfg = () => (WSZ.GAME?.stats && window.claude === undefined ? WSZ.GAME.stats : null);
+  const day = () => new Date().toISOString().slice(0, 10);
+  const cut = (s, n) => {
+    const x = String(s ?? '');
+    return x.length > n ? `${x.slice(0, n - 1)}…` : x;
+  };
+  const attempt = f => {
+    try {
+      return f();
+    } catch {
+      return undefined; // a report without this part is still useful
+    }
+  };
+
+  // ------------------------------------------------------------- the place in the source files
+  // one line of a stack. Chrome: "at Game.update (https://…/index.html:5120:9)". Safari and Firefox: "update@https://…:5120:9"
+  function frame(line) {
+    const at = /:(\d+):(\d+)\)?\s*$/.exec(line);
+    if (!at) return null;
+    const fn = /^\s*at\s+(?:async\s+)?(.+?)\s+\(/.exec(line) || /^\s*([^@\s]*)@/.exec(line);
+    const file = /(src\/[\w./-]+\.js)/.exec(line);
+    return { fn: cut(fn?.[1] || '?', 60), file: file ? file[1] : '', line: +at[1], col: +at[2], foreign: /-extension:\/\//.test(line) };
+  }
+  // the build is one page. WSZ_BUILD.files says on which line of the page each source file starts. The web edition has some lines
+  // more at the top: WSZ_BUILD.here is a stack from the line WSZ_BUILD.at, so the difference is known
+  function shift(B) {
+    const f =
+      B?.here &&
+      frame(
+        String(B.here)
+          .split('\n')
+          .filter(x => frame(x))[0] || ''
+      );
+    return f && B.at ? f.line - B.at : 0;
+  }
+  function place(f, B = window.WSZ_BUILD) {
+    if (f.file || !B?.files) return `${f.file || 'page'}:${f.line}:${f.col}`;
+    const line = f.line - shift(B);
+    let hit = null;
+    for (const [name, start] of B.files) if (start <= line) hit = [name, line - start + 1];
+    return hit ? `${hit[0]}:${hit[1]}:${f.col}` : `page:${line}:${f.col}`;
+  }
+  const frames = stack =>
+    String(stack || '')
+      .split('\n')
+      .map(frame)
+      .filter(Boolean);
+
+  // the number of an error: the same error gives the same number in each build, so lines and columns are not in it
+  function hash(s) {
+    let a = 0xdeadbeef,
+      b = 0x41c6ce57;
+    for (let i = 0; i < s.length; i++) {
+      const c = s.charCodeAt(i);
+      a = Math.imul(a ^ c, 2654435761);
+      b = Math.imul(b ^ c, 1597334677);
+    }
+    a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909);
+    b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+    return ((b >>> 0).toString(16).padStart(8, '0') + (a >>> 0).toString(16).padStart(8, '0')).slice(0, 12);
+  }
+  const plain = msg => String(msg || '').replace(/\d+(\.\d+)?/g, '#');
+
+  // ------------------------------------------------------------- the device and the game
+  function device() {
+    const n = window.navigator || {},
+      ua = String(n.userAgent || '');
+    const browser = /(Edg|Firefox|SamsungBrowser|Chrome)\/(\d+)/.exec(ua) || /(Version)\/(\d+)[\d.]* .*Safari/.exec(ua);
+    const os = /Android [\d.]+|Windows NT [\d.]+|iPhone OS [\d_]+|CPU OS [\d_]+|Mac OS X|CrOS|Linux/.exec(ua);
+    return {
+      browser: browser ? `${browser[1] === 'Version' ? 'Safari' : browser[1]} ${browser[2]}` : '?',
+      os: os ? os[0] : '?',
+      mobile: /Mobi|Android/.test(ua),
+      touch: !!U.isTouch,
+      w: window.innerWidth,
+      h: window.innerHeight,
+      dpr: Math.round((window.devicePixelRatio || 1) * 100) / 100,
+      cores: n.hardwareConcurrency || 0,
+      gb: n.deviceMemory || 0
+    };
+  }
+  const unit = u => `${u.d?.key || '?'}#${u.id}`;
+  function battle(g) {
+    const left = side => g.units.filter(u => u.side === side && !u.dead).length;
+    const about = u => ({
+      u: unit(u),
+      x: +u.x.toFixed(1),
+      y: +u.y.toFixed(1),
+      hp: Math.round(u.hp),
+      order: u.order
+        ? cut(
+            JSON.stringify(u.order, (k, v) => (v && typeof v === 'object' && k ? undefined : v)),
+            120
+          )
+        : null
+    });
+    return {
+      time: Math.round(g.time * 10) / 10,
+      paused: !!g.paused,
+      speed: g.speed || 1,
+      diff: g.difficulty ?? null,
+      over: !!g.over,
+      units: [left('de'), left('su')],
+      parts: g.fx?.parts?.length || 0,
+      sel: (g.sel || []).slice(0, 12).map(about)
+    };
+  }
+  function situation() {
+    const A = WSZ.App || {},
+      S = A.settings || {};
+    const shown = attempt(() => [...document.querySelectorAll('.screen:not(.hidden)')].map(e => e.id).slice(0, 4)) || [];
+    return {
+      state: A.state || 'load',
+      screens: shown,
+      mission: A.mission?.id || '',
+      quality: S.quality ?? null,
+      difficulty: S.difficulty ?? null,
+      fps: R.fps,
+      cam: A.cam ? [Math.round(A.cam.x), Math.round(A.cam.y), Math.round(A.cam.zoom * 100) / 100] : null,
+      battle: A.game ? attempt(() => battle(A.game)) || null : null,
+      peace: A.state === 'vs' ? (A.progress?.peace ?? null) : null
+    };
+  }
+
+  // ------------------------------------------------------------- attachments
+  async function gzip64(text) {
+    if (typeof CompressionStream === 'undefined') return null;
+    const s = new Blob([text]).stream().pipeThrough(new CompressionStream('gzip'));
+    const bytes = new Uint8Array(await new Response(s).arrayBuffer());
+    let out = '';
+    for (let i = 0; i < bytes.length; i += 8190) out += btoa(String.fromCharCode(...bytes.subarray(i, i + 8190)));
+    return out;
+  }
+  // take the data at once: the battle goes on while the copy is made small
+  function grab() {
+    const A = WSZ.App,
+      g = A?.game;
+    if (!g) return null;
+    let nosave = '';
+    const save = () => {
+      try {
+        const s = g.snapshot();
+        if (A.cam) s.cam = { x: A.cam.x, y: A.cam.y, zoom: A.cam.zoom };
+        return JSON.stringify(s);
+      } catch (e) {
+        nosave = cut(`${e.name}: ${e.message}`, 120); // the error can be in the data that the copy needs
+        return undefined;
+      }
+    };
+    return {
+      save: save(),
+      nosave,
+      picture: attempt(() => {
+        const c = document.createElement('canvas'),
+          v = A.canvas;
+        c.width = 640;
+        c.height = Math.round((640 * v.height) / v.width);
+        c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+        return c.toDataURL('image/jpeg', 0.6).split(',')[1];
+      })
+    };
+  }
+  async function files(raw) {
+    const out = [];
+    if (raw?.save) {
+      const data = await gzip64(raw.save).catch(() => null);
+      if (data && data.length <= FILE_CHARS) out.push({ name: 'save', data });
+    }
+    if (raw?.picture && raw.picture.length <= FILE_CHARS) out.push({ name: 'picture', data: raw.picture });
+    return out;
+  }
+
+  const R = {
+    KINDS,
+    REASONS,
+    STR,
+    frame,
+    place,
+    hash,
+    trail: [],
+    t0: Date.now(),
+    fps: null,
+    runs: new Set(),
+    texts: new Set(), // the errors as they came: an error in each frame costs nothing after the first time
+    waiting: null, // a report that waits for the tap of the player
+    sending: null,
+    on: () => !!cfg(),
+
+    // ------------------------------------------------------------- the last steps
+    note(kind, text) {
+      const last = this.trail[this.trail.length - 1],
+        s = cut(text, 90);
+      if (last && last[1] === kind && last[2] === s) {
+        last[3] = (last[3] || 1) + 1; // the same step again
+        return;
+      }
+      this.trail.push([Math.round((Date.now() - this.t0) / 100) / 10, kind, s]);
+      if (this.trail.length > TRAIL) this.trail.shift();
+    },
+    // a battle starts: its orders, radio messages and events are steps too
+    attach(g, mission, resumed) {
+      this.note('battle', `${mission?.id || '?'}${resumed ? ' (saved)' : ''}`);
+      const at = u => (u?.order && u.order.x !== undefined ? ` → ${Number(u.order.x).toFixed(1)},${Number(u.order.y).toFixed(1)}` : '');
+      g.on('ordered', e =>
+        this.note('order', `${e.type} ${e.units.slice(0, 4).map(unit).join(' ')}${e.units.length > 4 ? ` +${e.units.length - 4}` : ''}${at(e.units[0])}`)
+      );
+      g.on('msg', m => this.note('radio', `${m.from}: ${m.text}`));
+      g.on('notice', s => this.note('notice', s));
+      g.on('capture', z => this.note('zone', `${z?.id} ${z?.owner || ''}`));
+      g.on('lost', u => this.note('lost', unit(u)));
+      g.on('objstate', o => this.note('goal', `${o?.id ?? ''} ${o?.state ?? ''}`));
+      g.on('end', e => this.note('end', e?.result || ''));
+    },
+
+    // ------------------------------------------------------------- each frame (src/main.js). raw: s since the last frame
+    frameTime(state, raw, g) {
+      if (state !== this.st) {
+        this.st = state;
+        this.note('state', state);
+        this.calm = 0;
+        if (state !== 'game') this.bye();
+      }
+      if (state !== 'game' || !g || g.paused || g.over || document.hidden) {
+        this.calm = 0;
+        this.slowT = 0;
+        this.slowN = 0;
+        return;
+      }
+      if (this.calm > 5 && raw > FREEZE && raw < 60)
+        this.add('freeze', { name: 'Freeze', message: `No frame for ${Math.round(raw)} s in ${WSZ.App.mission?.id}` });
+      const dt = Math.min(1, Math.max(0, raw));
+      this.calm += dt;
+      this.slowT = (this.slowT || 0) + dt;
+      this.slowN = (this.slowN || 0) + 1;
+      if (this.slowT >= SLOW_FOR) {
+        this.fps = Math.round(this.slowN / this.slowT);
+        if (this.fps < SLOW_FPS) this.add('slow', { name: 'Slow', message: `${this.fps} frames per second in ${WSZ.App.mission?.id}` });
+        this.slowT = 0;
+        this.slowN = 0;
+      }
+      this.liveT = (this.liveT || 0) + dt;
+      if (this.liveT >= LIVE_EVERY) {
+        this.liveT = 0;
+        if (cfg()) U.store.set('replive', { app: situation(), trail: this.trail.slice(-30), b: WSZ.GAME.stamp || 'dev' });
+      }
+    },
+    // a normal end of the battle or of the game: the Windows app calls it too, before it closes
+    bye() {
+      if (U.store.has('replive')) U.store.del('replive');
+    },
+
+    // ------------------------------------------------------------- a report
+    make(kind, err, more) {
+      const list = frames(err?.stack),
+        name = cut(err?.name || (typeof err === 'string' ? 'Error' : 'Unknown'), 60),
+        msg = cut(err?.message ?? err, 400),
+        own = list.filter(f => !f.foreign);
+      const where = own.slice(0, 4).map(f => `${f.fn}@${place(f).replace(/:\d+:\d+$/, '')}`);
+      return {
+        n: U.random(6),
+        k: hash([name, plain(msg), ...where].join('|')),
+        kind,
+        name,
+        msg,
+        at: own.length ? place(own[0]) : '',
+        stack: list.slice(0, 14).map(f => `${f.fn} ${f.foreign ? 'extension' : place(f)}`),
+        d: new Date().toISOString().slice(0, 16),
+        g: WSZ.GAME.id,
+        b: WSZ.GAME.stamp || 'dev',
+        e: WSZ.Privacy?.edition() || 'web',
+        l: U.lang(),
+        t: Math.round((Date.now() - this.t0) / 1000),
+        dev: attempt(device) || {},
+        app: attempt(situation) || {},
+        trail: this.trail.slice(),
+        ...more
+      };
+    },
+    // errors that no report needs: the browser refuses a sound or the full screen, or an extension of the browser fails
+    noise(err) {
+      const s = String(err?.stack || ''),
+        m = String(err?.message ?? err ?? '');
+      if (/^(AbortError|NotAllowedError)$/.test(err?.name || '')) return true;
+      if (/ResizeObserver loop|^Script error\.?$/.test(m)) return true;
+      const f = frames(s);
+      return f.length > 0 && f[0].foreign;
+    },
+    // an error came. Returns the report, or null when the same error was here before
+    add(kind, err, more) {
+      if (!cfg()) return null;
+      const text = `${kind}|${err?.message ?? err}|${cut(err?.stack, 600)}`;
+      if (this.texts.has(text) || this.runs.size >= PER_RUN) return null;
+      if (this.texts.size < 200) this.texts.add(text);
+      if (this.noise(err)) return null;
+      const r = this.make(kind, err, more),
+        key = r.k;
+      if (this.runs.has(key)) return null;
+      this.runs.add(key);
+      this.note('error', `${r.name}: ${r.msg}`);
+      const seen = U.store.get('repseen', {}),
+        mark = `${day()} ${r.b}`;
+      if (seen[key] === mark) return null; // this device sent it today from this build
+      const raw = kind === 'crash' ? null : grab();
+      this.pack(r, raw);
+      return r;
+    },
+    async pack(r, raw) {
+      if (raw?.nosave) r.app.nosave = raw.nosave;
+      r.files = await files(raw);
+      const quiet = ['slow', 'freeze', 'crash'].includes(r.kind); // a message about these does not help the player
+      if (WSZ.Stats?.allowed()) {
+        this.queue(r);
+        const ok = await this.flush();
+        if (!quiet) this.say(ok ? 'auto' : 'later');
+      } else if (r.kind !== 'slow' && r.kind !== 'freeze') {
+        this.waiting = r;
+        this.bar('failed', ['send', 'close']);
+      }
+    },
+    queue(r) {
+      const q = U.store.get('repq', []);
+      const list = (Array.isArray(q) ? q : []).concat([r]).slice(-QUEUE);
+      // too much for the device: the attachments of the oldest report go first
+      for (const x of list) if (JSON.stringify(list).length > QUEUE_CHARS) x.files = [];
+      U.store.set('repq', list);
+      const seen = U.store.get('repseen', {});
+      const now = {};
+      for (const k of Object.keys(seen)) if (seen[k].startsWith(day())) now[k] = seen[k];
+      now[r.k] = `${day()} ${r.b}`;
+      U.store.set('repseen', now);
+    },
+    // send what waits. true: nothing waits any more
+    async flush() {
+      if (!cfg() || !WSZ.Stats) return false;
+      while (this.sending) await this.sending; // a run that ends now did not see a new report
+      this.sending = this.sendAll();
+      try {
+        return await this.sending;
+      } finally {
+        this.sending = null;
+      }
+    },
+    async sendAll() {
+      for (let q = U.store.get('repq', []); Array.isArray(q) && q.length; q = U.store.get('repq', [])) {
+        const r = q[0],
+          a = await WSZ.Stats.post({ v: V, err: r }, true);
+        // no answer: wait. Any other "no" of the Sheet (the limit of the day, a report that it cannot read) stays a "no"
+        if (!a || a.error === 'busy') return false;
+        U.store.set(
+          'repq',
+          U.store.get('repq', []).filter(x => x.n !== r.n)
+        );
+      }
+      U.store.del('repq');
+      return true;
+    },
+
+    // ------------------------------------------------------------- what the player sees
+    say(key) {
+      this.bar(key, []);
+    },
+    // one line at the bottom of the window. With the button "send" when the player has said No or nothing yet: the tap is the
+    // permission for this one report
+    bar(text, buttons) {
+      let el = document.getElementById('rep-bar');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'rep-bar';
+        el.className = 'panel';
+        document.body.appendChild(el);
+        el.addEventListener('click', e => {
+          const a = e.target.closest('[data-a]')?.dataset.a;
+          if (!a) return;
+          el.classList.add('hidden');
+          if (a === 'send') this.sendWaiting();
+          else this.waiting = null;
+        });
+      }
+      el.innerHTML = `<span>${t(text)}</span>${buttons.map(a => `<button class="btn sm" data-a="${a}">${t(a)}</button>`).join('')}`;
+      el.classList.remove('hidden');
+      clearTimeout(this.barT);
+      this.barT = setTimeout(() => el.classList.add('hidden'), buttons.length ? BAR * 1000 : 4000);
+    },
+    async sendWaiting() {
+      const r = this.waiting;
+      this.waiting = null;
+      if (!r) return;
+      this.queue(r);
+      const ok = await this.flush();
+      this.say(ok ? 'thanks' : 'later');
+    },
+    // the page "Report a problem": reasons to tap, so no text of the player comes into a report
+    open(from) {
+      if (!cfg()) return;
+      const b = k => `<button class="btn" data-why="${k}">${t(k)}</button>`;
+      WSZ.App.ui.openText(from, t('title'), `<p>${t('lead')}</p><div class="rep-why">${REASONS.map(b).join('')}</div><p>${t('sends')}</p>`);
+      document.querySelector('#about-box .rep-why').addEventListener('click', e => {
+        const why = e.target.closest('[data-why]')?.dataset.why;
+        if (!why) return;
+        document.getElementById('about-close').click();
+        this.player(why);
+      });
+    },
+    async player(why) {
+      if (!cfg() || !REASONS.includes(why)) return;
+      const r = this.make('player', { name: 'Player', message: `${why}: ${(WSZ.App.game && WSZ.App.mission?.id) || WSZ.App.state}` });
+      r.files = await files(grab());
+      this.queue(r);
+      const ok = await this.flush();
+      this.say(ok ? 'thanks' : 'later');
+    },
+
+    // ------------------------------------------------------------- start
+    // at the load of this file: catch every error from here on
+    install() {
+      window.addEventListener?.('error', e => {
+        if (e.error || e.message) this.add('error', e.error || { name: 'Error', message: e.message, stack: `@${e.filename}:${e.lineno}:${e.colno}` });
+      });
+      window.addEventListener?.('unhandledrejection', e => this.add('promise', e.reason));
+      // the game catches many errors itself and writes them to the console
+      const was = console.error;
+      console.error = (...a) => {
+        was.apply(console, a);
+        const err = a.find(x => x?.stack);
+        if (err) this.add('caught', err);
+      };
+      const doc = document;
+      doc.addEventListener?.(
+        'click',
+        e => {
+          const b = e.target?.closest?.('button,.btn,[data-a]');
+          if (b) this.note('tap', b.id || b.dataset?.a || b.title || b.textContent.trim().slice(0, 30));
+        },
+        true
+      );
+      doc.addEventListener?.('keydown', e => this.note('key', e.code || e.key), true);
+      window.addEventListener?.('pagehide', () => this.bye());
+      doc.addEventListener?.('visibilitychange', () => {
+        this.note('page', doc.hidden ? 'hidden' : 'shown');
+        if (doc.hidden) this.bye();
+      });
+    },
+    // at the start of the game (src/main.js): a battle that had no normal end, and the reports that wait
+    init() {
+      if (!cfg()) return;
+      const x = U.store.get('replive', null);
+      this.bye();
+      window.addEventListener?.('online', () => this.flush());
+      if (x?.app)
+        this.add(
+          'crash',
+          { name: 'Crash', message: `The game stopped in ${x.app.mission} without a normal end` },
+          { app: x.app, trail: x.trail || [], b: x.b || 'dev' }
+        );
+      this.flush();
+    }
+  };
+  WSZ.Report = R;
+  R.install();
 })(window.WSZ);
 
 </script>
@@ -21352,6 +21917,8 @@ WSZ.SPLASH_IMG =
     'Sound · graphics · controls': 'Heli · graafika · juhtimine',
     Controls: 'Juhtimine',
     'How to play': 'Kuidas mängida',
+    'Report a Problem': 'Teata veast',
+    'To the maker of the game': 'Mängu tegijale',
     'Quit Mission': 'Lahku missioonist',
     'Back to the campaign map': 'Tagasi sõjakaardile',
     Difficulty: 'Raskusaste',
@@ -75800,7 +76367,7 @@ window.WSZ.VS_PEACE_IMG = {
     const S = R.run(sv);
     if (S.at === 'end') {
       const r = R.result(S, sv.back);
-      WSZ.VSStats?.end(r.won ? 'won' : 'lost');
+      WSZ.Stats?.end(r.won ? 'won' : 'lost');
       const prev = app.progress.done[ID];
       if (r.won && (!prev || prev.score < r.score)) app.progress.done[ID] = { score: r.score, medal: r.medal };
     }
@@ -75876,7 +76443,7 @@ window.WSZ.VS_PEACE_IMG = {
       AU().play('ui_click');
       sv = p === 'restart' ? R.begin(app.progress) : R.rewind(sv, a || c);
       draft = {};
-      WSZ.VSStats?.begin(ID);
+      WSZ.Stats?.begin(ID);
       save();
       return render();
     }
@@ -75919,7 +76486,7 @@ window.WSZ.VS_PEACE_IMG = {
         if (b && !b.disabled) act(b);
       });
     }
-    if (S?.at !== 'end') WSZ.VSStats?.begin(ID, sv.moves.length > 0);
+    if (S?.at !== 'end') WSZ.Stats?.begin(ID, sv.moves.length > 0);
     app.ui.show('scr-vs-peace');
     render();
   }
@@ -77692,6 +78259,518 @@ window.WSZ.VS_PEACE_IMG = {
 })(window.WSZ);
 
 </script>
+<script>/* src/privacy.js */
+'use strict';
+/* The privacy page of both games (DEC-073, DEC-081): Part 1 in Estonian and English, Part 2 in English. It says what this edition
+   of the game really does, so each part has a condition. Change a text here when the game stores or sends something new. Pure: html() returns the page without its
+   heading and its close button (ui.js). */
+(WSZ => {
+  const U = WSZ.U;
+  const esc = U.esc,
+    pick = o => o[U.lang()];
+
+  const TITLE = { en: 'Privacy', et: 'Privaatsus' };
+  // [condition, heading, texts]. The condition gets { edition, stats, game }: stats is the address for the statistics and the error
+  // reports, or null
+  const PARTS = [
+    [
+      () => true,
+      { en: 'In short', et: 'Lühidalt' },
+      [
+        c =>
+          c.stats
+            ? {
+                en: 'The game has no account and no advertisements. It does not ask for your name or your email address. It sends play statistics and error reports only after you say Yes.',
+                et: 'Mängul ei ole kontosid ega reklaami. Mäng ei küsi sinu nime ega e-posti aadressi. Mängustatistikat ja veateateid saadab see ainult siis, kui vastad Jah.'
+              }
+            : {
+                en: 'The game has no account, no advertisements and no tracking. It does not ask for your name or your email address.',
+                et: 'Mängul ei ole kontosid, reklaami ega jälgimist. Mäng ei küsi sinu nime ega e-posti aadressi.'
+              }
+      ]
+    ],
+    [
+      () => true,
+      { en: 'What stays on your device', et: 'Mis jääb sinu seadmesse' },
+      [
+        c => ({
+          en: `The game keeps your settings, the battles that you have won, ${c.game === 'vs' ? 'the state of the peace talks, ' : ''}one saved battle and the reports that wait for a network in the storage of this browser or app. To delete these records, delete the data of this page in the browser or the data of the app.`,
+          et: 'Mäng hoiab sinu seadeid, võidetud lahinguid, rahukõneluste seisu, üht salvestatud lahingut ja teateid, mis ootavad võrku, selle brauseri või rakenduse mälus. Nende kustutamiseks kustuta brauseris selle lehe andmed või rakenduse andmed.'
+        })
+      ]
+    ],
+    [
+      c => c.edition === 'claude',
+      { en: 'This test version on claude.ai', et: 'See testversioon claude.ai lehel' },
+      [
+        {
+          en: 'It also keeps a private copy of the same records in your claude.ai account. Other players cannot read it.',
+          et: 'See hoiab samadest andmetest ka privaatset koopiat sinu claude.ai kontol. Teised mängijad seda lugeda ei saa.'
+        }
+      ]
+    ],
+    [
+      c => c.edition === 'android',
+      { en: 'The backup of your phone', et: 'Sinu telefoni varukoopia' },
+      [
+        {
+          en: 'Android can keep a backup of these records in your Google account, as it does for other apps. You can turn this off in the settings of the phone.',
+          et: 'Android võib hoida nende andmete varukoopiat sinu Google’i kontol, nagu teiste rakenduste puhul. Selle saad telefoni seadetes välja lülitada.'
+        }
+      ]
+    ],
+    [
+      c => c.edition === 'web',
+      { en: 'When you open the web page', et: 'Kui avad veebilehe' },
+      [
+        {
+          en: 'The game comes from a web server. As with each web page, the server gets the network address (IP address) of your device. The game itself does not read or keep this address.',
+          et: 'Mäng tuleb veebiserverist. Nagu iga veebilehe puhul, näeb server sinu seadme võrguaadressi (IP-aadressi). Mäng ise seda aadressi ei loe ega salvesta.'
+        }
+      ]
+    ],
+    [
+      c => c.edition === 'windows' || c.edition === 'android',
+      { en: 'New versions', et: 'Uued versioonid' },
+      [
+        {
+          en: 'At its start and each half hour the app asks the web page of the game on GitHub for a new version, and loads it. GitHub gets the network address (IP address) of your device for this. This question holds nothing about you or your games.',
+          et: 'Rakendus küsib käivitamisel ja iga poole tunni järel mängu veebilehelt GitHubis uut versiooni ja laadib selle alla. GitHub näeb selleks sinu seadme võrguaadressi (IP-aadressi). Sinu ega sinu mängude kohta selles päringus midagi ei ole.'
+        }
+      ]
+    ],
+    [
+      c => !c.stats,
+      { en: 'Play statistics and error reports', et: 'Mängustatistika ja veateated' },
+      [{ en: 'This version sends no play statistics and no error reports.', et: 'See versioon ei saada mängustatistikat ega veateateid.' }]
+    ],
+    [
+      c => c.stats,
+      { en: 'Error reports', et: 'Veateated' },
+      [
+        {
+          en: 'If you say Yes, the game sends a report when it has an error, stops for some seconds or is very slow. The report holds: the error and its place in the code, the type of your device, browser and screen, the version and the language of the game, your last moves in the game, a copy of the battle and a small picture of the map.',
+          et: 'Kui vastad Jah, saadab mäng teate, kui selles tekib viga, see hangub mitmeks sekundiks või on väga aeglane. Teates on: viga ja selle koht koodis, sinu seadme, brauseri ja ekraani tüüp, mängu versioon ja keel, sinu viimased sammud mängus, lahingu koopia ja väike pilt kaardist.'
+        },
+        {
+          en: 'If you say No, the game sends no report by itself. At an error it shows a button, and it sends this one report only after you press the button. “Report a problem” in the pause menu works the same way.',
+          et: 'Kui vastad Ei, ei saada mäng ise ühtegi teadet. Vea korral näitab see nuppu ja saadab selle ühe teate ainult siis, kui vajutad nuppu. Samamoodi töötab pausimenüü nupp „Teata veast“.'
+        },
+        {
+          en: 'A report has no player number and no name. The maker of the game keeps the three newest reports of each error.',
+          et: 'Teates ei ole mängijanumbrit ega nime. Mängu tegija hoiab alles iga vea kolm uusimat teadet.'
+        }
+      ]
+    ],
+    [
+      c => c.stats,
+      { en: 'Play statistics: only if you say Yes', et: 'Mängustatistika: ainult siis, kui vastad Jah' },
+      [
+        {
+          en: 'The game then sends: a random player number that it makes on this device, the day, the version and the edition of the game, the language, the battle, its start and its end, the result and your playing time. It also sends one record when you install the web app.',
+          et: 'Mäng saadab siis: juhusliku mängijanumbri, mille see loob selles seadmes, päeva, mängu versiooni ja väljaande, keele, lahingu, selle alguse ja lõpu, tulemuse ja sinu mänguaja. Üks kirje läheb teele ka siis, kui paigaldad veebirakenduse.'
+        },
+        {
+          en: 'It never sends your name, your email address, your location or a text that you write. If you are younger than 13, select No.',
+          et: 'Mäng ei saada kunagi sinu nime, e-posti aadressi, asukohta ega teksti, mida sa kirjutad. Kui oled noorem kui 13, vali Ei.'
+        },
+        {
+          en: 'The records and the reports go to a private Google Sheet of the maker of the game. Google handles the request, so it gets the network address of your device. The Sheet does not hold this address.',
+          et: 'Kirjed ja teated lähevad mängu tegija privaatsesse Google’i tabelisse. Päringut töötleb Google, seega näeb see sinu seadme võrguaadressi. Tabelisse seda aadressi ei panda.'
+        },
+        {
+          en: 'A record with a player number stays 12 months at most. After that only totals stay, without player numbers.',
+          et: 'Mängijanumbriga kirje säilib kõige rohkem 12 kuud. Pärast seda jäävad alles ainult kokkuvõtted ilma mängijanumbriteta.'
+        },
+        {
+          en: 'To stop: Settings, Statistics and error reports, No. The game then deletes the number on this device and asks the Sheet to delete all records with this number. Without a network it asks again at the next start.',
+          et: 'Loobumiseks vali Seaded, Statistika ja veateated, Ei. Mäng kustutab siis numbri selles seadmes ja palub tabelil kustutada kõik selle numbriga kirjed. Kui võrku ei ole, kordab mäng palvet järgmisel käivitamisel.'
+        },
+        c => ({ en: `Questions and requests about your data: ${c.stats.contact}`, et: `Küsimused ja soovid sinu andmete kohta: ${c.stats.contact}` })
+      ]
+    ]
+  ];
+
+  // the page in the current language
+  function html(c = { edition: WSZ.Privacy.edition(), stats: WSZ.GAME.stats || null, game: WSZ.GAME.id }) {
+    return PARTS.filter(([when]) => when(c))
+      .map(
+        ([, h, texts]) =>
+          `<p><b style="color:var(--ink)">${esc(pick(h))}</b></p>${texts.map(t => `<p>${esc(pick(typeof t === 'function' ? t(c) : t))}</p>`).join('')}`
+      )
+      .join('\n      ');
+  }
+  // how this copy of the game runs: on claude.ai, as the Android app, as the Windows app, from a file or from a web server
+  function edition(win = window) {
+    if (win.claude) return 'claude';
+    const loc = win.location || {};
+    if (loc.protocol === 'file:') return /android/i.test(win.navigator?.userAgent || '') ? 'android' : 'file';
+    if (/\.game$/.test(loc.hostname || '')) return 'windows';
+    return 'web';
+  }
+
+  WSZ.Privacy = { PARTS, title: () => pick(TITLE), html, edition };
+})(window.WSZ);
+
+</script>
+<script>/* src/stats.js */
+'use strict';
+/* The play statistics of both games (DEC-074, DEC-081), only after the player says Yes.
+   Without an address in the build (WSZ.GAME.stats) and in the claude.ai edition this file does nothing: no question, no number,
+   no request. Before a Yes there is no player number and no record. A No costs the player nothing, and the game does not ask
+   again. The same Yes lets an error report go out by itself (src/report.js). That question is new, so an answer to the question
+   before it (V 1, only statistics) does not count: the game asks one time more. A later No deletes the number and the waiting records on this device and asks the Sheet to delete all records of the
+   number. A record has only fixed words and numbers (FIELDS): no name, no free text. app/stats/Code.gs receives the records and
+   checks the same rules again.
+   Stored on the device: `stats` { v, ok, at, id?, del? }, `statsq` (waiting records), `statscur` (the battle that runs). */
+(WSZ => {
+  const U = WSZ.U;
+  const V = 2, // the version of the question
+    SEND = 1, // the version of a request
+    MAX = 200, // waiting records on the device: the oldest goes first
+    BATCH = 20, // records in one request
+    WAIT = 15000, // ms for one request with records
+    WAIT_BIG = 60000, // ms for an error report with its attachments
+    KEEP = 15; // s: how often the running battle is stored
+  const KINDS = ['start', 'end', 'install'],
+    RESULTS = ['won', 'lost', 'left'];
+
+  const cfg = () => (WSZ.GAME.stats && WSZ.Privacy.edition() !== 'claude' ? WSZ.GAME.stats : null);
+  const state = () => U.store.get('stats', null);
+  const queue = () => {
+    const q = U.store.get('statsq', []);
+    return Array.isArray(q) ? q : [];
+  };
+  const day = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+  const S = {
+    KINDS,
+    RESULTS,
+    MAX,
+    cur: null,
+    busy: false,
+    again: false,
+    // does this copy of the game have statistics at all?
+    on: () => !!cfg(),
+    asked: () => state()?.v === V,
+    allowed: () => !!(cfg() && state()?.v === V && state().ok && state().id),
+
+    // the answer of the player: the first one, or a new one in the settings
+    answer(yes) {
+      if (!cfg()) return;
+      const s = state();
+      if (yes) {
+        if (this.allowed()) return;
+        U.store.set('stats', { v: V, ok: true, at: day(), id: (s?.ok && s.id) || U.random(12), del: s?.del || [] });
+      } else {
+        const del = (s?.del || []).concat(s?.ok && s.id ? [s.id] : []);
+        U.store.del('statsq');
+        U.store.del('statscur');
+        this.cur = null;
+        U.store.set('stats', { v: V, ok: false, at: day(), del });
+      }
+      this.flush();
+    },
+
+    // ------------------------------------------------------------- records
+    add(t, more) {
+      if (!this.allowed() || !KINDS.includes(t)) return;
+      const q = queue();
+      q.push({
+        n: U.random(6), // so that the Sheet can leave out a record that comes two times
+        t,
+        d: day(),
+        g: WSZ.GAME.id,
+        b: WSZ.GAME.stamp || 'dev',
+        e: WSZ.Privacy.edition(),
+        l: U.lang(),
+        ...more
+      });
+      U.store.set('statsq', q.slice(-MAX));
+      this.flush();
+    },
+    // a battle (or the peace talks) starts. saved: it goes on from a saved battle, so it is not a new start
+    begin(mission, saved) {
+      this.end('left');
+      if (!this.allowed()) return;
+      this.cur = { m: mission, s: 0 };
+      this.kept = 0;
+      if (!saved) this.add('start', { m: mission });
+    },
+    // active time: the caller leaves out a pause and a hidden window
+    tick(dt) {
+      const c = this.cur;
+      if (!c) return;
+      c.s += dt;
+      if (c.s - this.kept >= KEEP) this.keep();
+    },
+    // the player can close the game in a battle: the next start of the game then sends its end
+    keep() {
+      if (!this.cur) return;
+      this.kept = this.cur.s;
+      U.store.set('statscur', this.cur);
+    },
+    end(result) {
+      const c = this.cur;
+      if (!c || !RESULTS.includes(result)) return;
+      this.cur = null;
+      U.store.del('statscur');
+      this.add('end', { m: c.m, r: result, s: Math.round(c.s) });
+    },
+    // at the start of the game
+    init() {
+      if (!cfg()) return;
+      const c = U.store.get('statscur', null);
+      if (c && this.allowed()) {
+        this.cur = c;
+        this.end('left');
+      }
+      window.addEventListener?.('online', () => this.flush());
+      window.addEventListener?.('appinstalled', () => this.add('install'));
+      this.flush();
+    },
+
+    // ------------------------------------------------------------- sending
+    // one request. Returns the answer of the Sheet { ok, error? }, or null without one. big: a request of more than 64 KB, so the
+    // browser cannot finish it after the game is closed (keepalive)
+    async post(body, big) {
+      const stop = new AbortController(),
+        timer = setTimeout(() => stop.abort(), big ? WAIT_BIG : WAIT);
+      try {
+        // text/plain: a simple request, as Apps Script needs it. No cookies and no address of this page go with it
+        const r = await fetch(cfg().url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(body),
+          credentials: 'omit',
+          referrerPolicy: 'no-referrer',
+          cache: 'no-store',
+          keepalive: !big,
+          signal: stop.signal
+        });
+        return r.ok ? await r.json() : null;
+      } catch {
+        return null; // no network, a time limit or an error page: the records wait for the next time
+      } finally {
+        clearTimeout(timer);
+      }
+    },
+    // send what waits: first the requests to delete, then the records. One run at a time
+    async flush() {
+      if (!cfg()) return;
+      if (this.busy) {
+        this.again = true;
+        return;
+      }
+      this.busy = true;
+      try {
+        do {
+          this.again = false;
+          if (!(await this.sendAll())) return;
+        } while (this.again);
+      } finally {
+        this.busy = false;
+      }
+    },
+    async sendAll() {
+      for (let s = state(); s?.del?.length; s = state()) {
+        const id = s.del[0];
+        if (!(await this.post({ v: SEND, del: id }))?.ok) return false;
+        const now = state();
+        U.store.set('stats', { ...now, del: now.del.filter(x => x !== id) });
+      }
+      while (this.allowed() && queue().length) {
+        const id = state().id,
+          part = queue().slice(0, BATCH);
+        if (!(await this.post({ v: SEND, id, recs: part }))?.ok) return false;
+        // the player can say No while a request runs: then there is no queue any more, and the delete request follows
+        const sent = new Set(part.map(r => r.n));
+        if (this.allowed())
+          U.store.set(
+            'statsq',
+            queue().filter(r => !sent.has(r.n))
+          );
+      }
+      return true;
+    }
+  };
+  WSZ.Stats = S;
+})(window.WSZ);
+
+</script>
+<script>/* src/consent.js */
+'use strict';
+/* The one question of both games: may the game send play statistics and error reports (DEC-074, DEC-081)? And its row in the settings.
+   The question comes on the main menu, only when this copy of the game has an address (Stats.on), and one time for each version
+   of the question. Yes and No look the same. The HTML builders are pure. Part 2 has no language switch. */
+(WSZ => {
+  const U = WSZ.U,
+    S = WSZ.Stats;
+  const $ = id => document.getElementById(id);
+  const AU = () => window.WSZAudio || { play() {} };
+  const esc = U.esc;
+
+  // every key must exist in both languages (a test checks this)
+  const STR = {
+    en: {
+      name: 'English',
+      title: 'Statistics and error reports',
+      ask: 'May the game send play statistics and error reports? Your name is not in them.',
+      why: 'They show the maker of the game which battles are too hard or too easy, and which errors to repair.',
+      what: 'Statistics: a random player number, the day, the version and the language of the game, the battle, its result and your playing time.',
+      error:
+        'An error report: the error, the type of your device, your last moves in the game, a copy of the battle and a small picture of the map. It has no player number.',
+      no13: 'Are you younger than 13? Then select No.',
+      later: 'With a No the game works the same. You can change the answer in the settings.',
+      yes: 'Yes',
+      no: 'No',
+      more: 'Privacy',
+      report: 'Report a problem'
+    },
+    et: {
+      name: 'Eesti',
+      title: 'Statistika ja veateated',
+      ask: 'Kas mäng tohib saata mängustatistikat ja veateateid? Sinu nime nendes ei ole.',
+      why: 'Need näitavad mängu tegijale, millised lahingud on liiga rasked või liiga kerged ja millised vead tuleb parandada.',
+      what: 'Statistika: juhuslik mängijanumber, päev, mängu versioon ja keel, lahing, selle tulemus ja sinu mänguaeg.',
+      error: 'Veateade: viga, sinu seadme tüüp, sinu viimased sammud mängus, lahingu koopia ja väike pilt kaardist. Mängijanumbrit selles ei ole.',
+      no13: 'Kas oled noorem kui 13? Siis vali Ei.',
+      later: 'Kui vastad Ei, töötab mäng samamoodi. Vastust saad muuta seadetes.',
+      yes: 'Jah',
+      no: 'Ei',
+      more: 'Privaatsus',
+      report: 'Teata veast'
+    }
+  };
+  const t = k => STR[U.lang()][k];
+  const other = () => (U.lang() === 'et' ? 'en' : 'et');
+
+  const due = () => S.on() && !S.asked();
+  function askHTML() {
+    const b = (a, label) => `<button class="btn" data-a="${a}">${esc(label)}</button>`;
+    const lang = WSZ.VSL ? `<button class="btn sm" data-a="lang">${esc(STR[other()].name)}</button>` : '';
+    return `<h2>${esc(t('title'))}</h2><p><b style="color:var(--ink)">${esc(t('ask'))}</b></p>
+      ${['why', 'what', 'error', 'no13', 'later'].map(k => `<p>${esc(t(k))}</p>`).join('')}
+      <div class="yesno">${b('yes', t('yes'))}${b('no', t('no'))}</div>
+      <div class="choice"><button class="btn sm" data-a="more">${esc(t('more'))}</button>${lang}</div>`;
+  }
+  // the rows of the settings, or nothing when this copy of the game sends nothing
+  function rowHTML() {
+    if (!S.on()) return '';
+    const now = S.asked() ? (S.allowed() ? 'yes' : 'no') : '';
+    const b = (a, on) => `<button class="btn sm${on ? ' on' : ''}" data-a="${a}">${esc(t(a))}</button>`;
+    return `<div class="row"><span>${esc(t('title'))}</span><div class="choice">${b('yes', now === 'yes')}${b('no', now === 'no')}</div></div>
+      <div class="choice">${b('more')}${b('report')}</div>`;
+  }
+
+  // ---------------------------------------------------------------- drawing and wiring (DOM)
+  let app = null;
+  const privacy = from => app.ui.openText(from, esc(WSZ.Privacy.title()), WSZ.Privacy.html());
+  function wire(el, from, redraw) {
+    if (el.dataset.wired) return;
+    el.dataset.wired = '1';
+    el.addEventListener('click', e => {
+      const b = e.target.closest('[data-a]');
+      if (!b) return;
+      AU().play('ui_click');
+      const a = b.dataset.a;
+      if (a === 'more') privacy(from);
+      else if (a === 'report') WSZ.Report.open(from);
+      else if (a === 'lang') {
+        app.setLang(other());
+        app.ui.drawMenu();
+        $('ask-box').innerHTML = askHTML();
+      } else {
+        S.answer(a === 'yes');
+        redraw();
+      }
+    });
+  }
+  function ask(a) {
+    if (!due()) return;
+    app = a;
+    const el = $('ask-box');
+    el.innerHTML = askHTML();
+    wire(el, 'scr-ask', () => app.ui.overlay('scr-ask', false));
+    app.ui.overlay('scr-ask', true);
+  }
+  function row(a) {
+    app = a;
+    const el = $('stats-row');
+    el.innerHTML = rowHTML();
+    if (S.on()) wire(el, 'scr-settings', () => row(app));
+  }
+  // Esc on the question: no answer, so nothing is sent, and the game asks again at the next start. true: the question was open
+  function close(a) {
+    if (!a.ui || $('scr-ask').classList.contains('hidden')) return false;
+    a.ui.overlay('scr-ask', false);
+    return true;
+  }
+  WSZ.Consent = { STR, due, askHTML, rowHTML, ask, row, close };
+})(window.WSZ);
+
+</script>
+<script>/* src/update.js */
+'use strict';
+/* The automatic update of both games (DEC-082). Something outside of the game finds the new version and calls ready():
+     the web page (tools/package_web.js), the Windows app (app/windows/Updater.cs) or the Android app (Updater.java).
+   The new version starts by itself when the player loses nothing: on the first page of the game, and on the main menu while the
+   window is hidden. Else a button comes on the main menu, never in a battle. The next start of the game takes the new version in
+   each case. The progress, the settings and the saved battle stay: they are in the storage of the browser or the app. */
+(WSZ => {
+  const U = WSZ.U;
+  const STR = { en: 'New version — tap to update', et: 'Uus versioon — puuduta uuendamiseks' };
+  const MARK = 's6update',
+    AGAIN = 10 * 60 * 1000; // ms. A server can give the old page for some minutes: no second start by itself in this time
+
+  const Update = {
+    STR,
+    waiting: false,
+    // a new version waits. Returns true, so that the app knows that the page has heard it
+    ready() {
+      if (!this.waiting) {
+        this.waiting = true;
+        document.addEventListener('visibilitychange', () => this.auto());
+        setInterval(() => this.draw(), 700);
+      }
+      this.auto();
+      this.draw();
+      return true;
+    },
+    auto() {
+      const st = WSZ.App?.state;
+      if (st !== 'boot' && !(st === 'menu' && document.hidden)) return;
+      try {
+        if (Date.now() - Number(sessionStorage.getItem(MARK) || 0) < AGAIN) return;
+        sessionStorage.setItem(MARK, String(Date.now()));
+      } catch {
+        return; // no storage for the mark: then only the button, so that the game cannot start again and again
+      }
+      this.restart();
+    },
+    restart() {
+      WSZ.Report?.bye();
+      if (window.chrome?.webview) window.chrome.webview.postMessage('restart');
+      else if (WSZ.Privacy.edition() === 'android') window.location.href = 'serpent6:restart';
+      else window.location.reload();
+    },
+    draw() {
+      let b = document.getElementById('upd-btn');
+      if (!b) {
+        b = document.createElement('button');
+        b.id = 'upd-btn';
+        b.className = 'btn sm primary';
+        b.addEventListener('click', () => this.restart());
+        document.body.appendChild(b);
+      }
+      b.textContent = STR[U.lang()];
+      b.classList.toggle('hidden', WSZ.App?.state !== 'menu');
+    }
+  };
+  WSZ.Update = Update;
+})(window.WSZ);
+
+</script>
 <script>/* src/ui.js */
 'use strict';
 /* Wir sind zurück! — DOM user interface */
@@ -77878,7 +78957,7 @@ window.WSZ.VS_PEACE_IMG = {
         'scr-settings',
         'scr-debrief',
         'scr-about',
-        'scr-vs-ask',
+        'scr-ask',
         'scr-ending',
         'scr-ops',
         'scr-aar',
@@ -77930,6 +79009,7 @@ window.WSZ.VS_PEACE_IMG = {
       });
       click('p-settings', () => this.openSettings('scr-pause'));
       click('p-help', () => this.openAbout('scr-pause'));
+      click('p-report', () => WSZ.Report.open('scr-pause'));
       click('p-quit', () => {
         this.overlay('scr-pause', false);
         app.quitMission();
@@ -78013,6 +79093,14 @@ window.WSZ.VS_PEACE_IMG = {
       );
       // touch tools
       if (U.isTouch) {
+        // the compact unit card (DEC-057): a tap on the card opens the full card
+        document.documentElement.classList.add('touch');
+        $('selpanel').addEventListener('click', e => {
+          if (e.target.closest('.mu')) return;
+          AU().play('ui_click');
+          const open = $('selpanel').classList.toggle('open');
+          this.selOpenKey = open ? this.selKey() : null;
+        });
         const tt = $('touchtools');
         const mk = (icon, title, fn, id) => {
           const b = document.createElement('button');
@@ -78105,7 +79193,7 @@ window.WSZ.VS_PEACE_IMG = {
     openSettings(from) {
       this.settingsFrom = from;
       this.drawLabels();
-      this.settingsMore?.(); // the row of Part 1 (src/vs/consent.js)
+      WSZ.Consent.row(this.app);
       this.overlay('scr-settings', true);
       if (from === 'scr-pause') this.overlay('scr-pause', false);
     }
@@ -78135,6 +79223,7 @@ window.WSZ.VS_PEACE_IMG = {
     openPause() {
       const g = this.g;
       if (!g || g.over) return;
+      $('p-report').classList.toggle('hidden', !WSZ.Report.on());
       this.wasPaused = g.paused;
       g.paused = true;
       window.WSZAudio && WSZAudio.pauseWorld && WSZAudio.pauseWorld(true);
@@ -78175,7 +79264,7 @@ window.WSZ.VS_PEACE_IMG = {
         if (this.aboutFrom === 'scr-pause') this.overlay('scr-pause', true);
         return;
       }
-      if (this.escapeMore?.()) return;
+      if (WSZ.Consent.close(app) || this.escapeMore?.()) return;
       if (app.state === 'game') {
         if (!$('scr-pause').classList.contains('hidden')) {
           this.closePause();
@@ -78579,7 +79668,8 @@ ${sections}
         gap = 6;
       const u = $('btn-menu').offsetHeight || 40;
       const top = Math.round($('top-btns').getBoundingClientRect().bottom + 10);
-      const bot = Math.round($('hud-bottom').getBoundingClientRect().bottom - (3 * u + 24) - 10);
+      const rows = this.cmdRows();
+      const bot = Math.round($('hud-bottom').getBoundingClientRect().bottom - (rows * (u + 5) + 7) - 10);
       const avail = Math.max(u, bot - top);
       // block of n buttons of size s: columns, rows, width, height
       const block = (n, s) => {
@@ -78603,10 +79693,19 @@ ${sections}
       }
       hud.style.setProperty('--railw', `${railW}px`);
     }
-    // The command panel grows in width, not in height: at most 3 rows, so the rail above it keeps its place.
+    // The command panel grows in width, not in height: at most 3 rows (2 on a touch screen, DEC-057), so the rail above it keeps its place.
+    cmdRows() {
+      return U.isTouch ? 2 : 3;
+    }
     cmdCols() {
-      const base = window.matchMedia('(max-height:520px)').matches ? 5 : 4;
-      $('cmdpanel').style.gridTemplateColumns = `repeat(${Math.max(base, Math.ceil((this.cmdN || 0) / 3))}, var(--u))`;
+      const rows = this.cmdRows();
+      const base = rows === 2 ? 6 : window.matchMedia('(max-height:520px)').matches ? 5 : 4;
+      $('cmdpanel').style.gridTemplateColumns = `repeat(${Math.max(base, Math.ceil((this.cmdN || 0) / rows))}, var(--u))`;
+    }
+    // The key of the selection (or of the inspected enemy unit) that the user opened the card for (touch, DEC-057).
+    selKey() {
+      const g = this.g;
+      return g ? g.sel.map(u => u.id).join(',') + '|' + (this.inspectU ? this.inspectU.id : '') : '';
     }
     useAbility(k) {
       const g = this.g;
@@ -78697,18 +79796,19 @@ ${sections}
         return;
       }
       el.classList.remove('empty');
+      // touch (DEC-057): the full card shows only for the selection that the user opened
+      el.classList.toggle('open', !!this.selOpenKey && this.selOpenKey === this.selKey());
+      const more = U.isTouch ? '<span class="more"></span>' : '';
       if (u0) {
         el.innerHTML = `<div class="portrait"></div><div class="sinfo"><div class="nm">${esc(this.tn(u0.d.name))}</div><div class="ty">${esc(this.unitLine(u0))}</div>
-          <div class="bar hp"><i></i></div>${u0.side === 'de' && u0.ammoMax ? '<div class="bar am"><i></i></div>' : ''}<div class="st"></div></div>`;
+          <div class="bar hp"><i></i></div>${u0.side === 'de' && u0.ammoMax ? '<div class="bar am"><i></i></div>' : ''}<div class="st"></div></div>${more}`;
         const ph = el.querySelector('.portrait');
         ph.appendChild(this.portraitCanvas(u0, 200, 130));
         if (sel.length === 0) el.querySelector('.nm').style.color = '#ff9a80';
-        if (U.isTouch && sel.length) {
-        }
         this.updateSel();
         return;
       }
-      el.innerHTML = `<div class="multi"></div>`;
+      el.innerHTML = `<div class="multi"></div>${more}`;
       const box = el.querySelector('.multi');
       sel.slice(0, 30).forEach(u => {
         const d = document.createElement('div');
@@ -80365,411 +81465,6 @@ ${sections}
 })(window.WSZ);
 
 </script>
-<script>/* src/vs/privacy.js */
-'use strict';
-/* Part 1 (DEC-073): the privacy page in Estonian and English. It says what this edition of the game really does, so each part
-   has a condition. Change a text here when the game stores or sends something new. Pure: html() returns the page without its
-   heading and its close button (ui.js). */
-(WSZ => {
-  const L = WSZ.VSL;
-  const esc = L.esc;
-
-  const TITLE = { en: 'Privacy', et: 'Privaatsus' };
-  // [condition, heading, texts]. The condition gets { edition, stats }: stats is the setting of the play statistics or null
-  const PARTS = [
-    [
-      () => true,
-      { en: 'In short', et: 'Lühidalt' },
-      [
-        c =>
-          c.stats
-            ? {
-                en: 'The game has no account and no advertisements. It does not ask for your name or your email address. It sends play statistics only after you say Yes.',
-                et: 'Mängul ei ole kontosid ega reklaami. Mäng ei küsi sinu nime ega e-posti aadressi. Mängustatistikat saadab see ainult siis, kui vastad Jah.'
-              }
-            : {
-                en: 'The game has no account, no advertisements and no tracking. It does not ask for your name or your email address.',
-                et: 'Mängul ei ole kontosid, reklaami ega jälgimist. Mäng ei küsi sinu nime ega e-posti aadressi.'
-              }
-      ]
-    ],
-    [
-      () => true,
-      { en: 'What stays on your device', et: 'Mis jääb sinu seadmesse' },
-      [
-        {
-          en: 'The game keeps your settings, the battles that you have won, the state of the peace talks and one saved battle in the storage of this browser or app. To delete these records, delete the data of this page in the browser or the data of the app.',
-          et: 'Mäng hoiab sinu seadeid, võidetud lahinguid, rahukõneluste seisu ja üht salvestatud lahingut selle brauseri või rakenduse mälus. Nende kustutamiseks kustuta brauseris selle lehe andmed või rakenduse andmed.'
-        }
-      ]
-    ],
-    [
-      c => c.edition === 'claude',
-      { en: 'This test version on claude.ai', et: 'See testversioon claude.ai lehel' },
-      [
-        {
-          en: 'It also keeps a private copy of the same records in your claude.ai account. Other players cannot read it.',
-          et: 'See hoiab samadest andmetest ka privaatset koopiat sinu claude.ai kontol. Teised mängijad seda lugeda ei saa.'
-        }
-      ]
-    ],
-    [
-      c => c.edition === 'android',
-      { en: 'The backup of your phone', et: 'Sinu telefoni varukoopia' },
-      [
-        {
-          en: 'Android can keep a backup of these records in your Google account, as it does for other apps. You can turn this off in the settings of the phone.',
-          et: 'Android võib hoida nende andmete varukoopiat sinu Google’i kontol, nagu teiste rakenduste puhul. Selle saad telefoni seadetes välja lülitada.'
-        }
-      ]
-    ],
-    [
-      c => c.edition === 'web',
-      { en: 'When you open the web page', et: 'Kui avad veebilehe' },
-      [
-        {
-          en: 'The game comes from a web server. As with each web page, the server gets the network address (IP address) of your device. The game itself does not read or keep this address.',
-          et: 'Mäng tuleb veebiserverist. Nagu iga veebilehe puhul, näeb server sinu seadme võrguaadressi (IP-aadressi). Mäng ise seda aadressi ei loe ega salvesta.'
-        }
-      ]
-    ],
-    [
-      c => !c.stats,
-      { en: 'Play statistics', et: 'Mängustatistika' },
-      [{ en: 'This version sends no play statistics.', et: 'See versioon ei saada mängustatistikat.' }]
-    ],
-    [
-      c => c.stats,
-      { en: 'Play statistics: only if you say Yes', et: 'Mängustatistika: ainult siis, kui vastad Jah' },
-      [
-        {
-          en: 'The game then sends: a random player number that it makes on this device, the day, the version and the edition of the game, the language, the battle, its start and its end, the result and your playing time. It also sends one record when you install the web app.',
-          et: 'Mäng saadab siis: juhusliku mängijanumbri, mille see loob selles seadmes, päeva, mängu versiooni ja väljaande, keele, lahingu, selle alguse ja lõpu, tulemuse ja sinu mänguaja. Üks kirje läheb teele ka siis, kui paigaldad veebirakenduse.'
-        },
-        {
-          en: 'It never sends your name, your email address, your location or a text that you write. If you are younger than 13, select No.',
-          et: 'Mäng ei saada kunagi sinu nime, e-posti aadressi, asukohta ega teksti, mida sa kirjutad. Kui oled noorem kui 13, vali Ei.'
-        },
-        {
-          en: 'The records go to a private Google Sheet of the maker of the game. Google handles the request, so it gets the network address of your device. The Sheet does not hold this address.',
-          et: 'Kirjed lähevad mängu tegija privaatsesse Google’i tabelisse. Päringut töötleb Google, seega näeb see sinu seadme võrguaadressi. Tabelisse seda aadressi ei panda.'
-        },
-        {
-          en: 'A record with a player number stays 12 months at most. After that only totals stay, without player numbers.',
-          et: 'Mängijanumbriga kirje säilib kõige rohkem 12 kuud. Pärast seda jäävad alles ainult kokkuvõtted ilma mängijanumbriteta.'
-        },
-        {
-          en: 'To stop: Settings, Play statistics, No. The game then deletes the number on this device and asks the Sheet to delete all records with this number. Without a network it asks again at the next start.',
-          et: 'Loobumiseks vali Seaded, Mängustatistika, Ei. Mäng kustutab siis numbri selles seadmes ja palub tabelil kustutada kõik selle numbriga kirjed. Kui võrku ei ole, kordab mäng palvet järgmisel käivitamisel.'
-        },
-        c => ({ en: `Questions and requests about your data: ${c.stats.contact}`, et: `Küsimused ja soovid sinu andmete kohta: ${c.stats.contact}` })
-      ]
-    ]
-  ];
-
-  // the page in the current language
-  function html(c = { edition: WSZ.VSPrivacy.edition(), stats: WSZ.GAME.stats || null }) {
-    return PARTS.filter(([when]) => when(c))
-      .map(
-        ([, h, texts]) =>
-          `<p><b style="color:var(--ink)">${esc(L.pick(h))}</b></p>${texts.map(t => `<p>${esc(typeof t === 'function' ? L.pick(t(c)) : L.pick(t))}</p>`).join('')}`
-      )
-      .join('\n      ');
-  }
-  // how this copy of the game runs: on claude.ai, as the Android app, as the Windows app, from a file or from a web server
-  function edition(win = window) {
-    if (win.claude) return 'claude';
-    const loc = win.location || {};
-    if (loc.protocol === 'file:') return /android/i.test(win.navigator?.userAgent || '') ? 'android' : 'file';
-    if (/\.game$/.test(loc.hostname || '')) return 'windows';
-    return 'web';
-  }
-
-  WSZ.VSPrivacy = { TITLE, PARTS, html, edition };
-})(window.WSZ);
-
-</script>
-<script>/* src/vs/stats.js */
-'use strict';
-/* Part 1 (DEC-074): play statistics, only after the player says Yes.
-   Without an address in the build (WSZ.GAME.stats) and in the claude.ai edition this file does nothing: no question, no number,
-   no request. Before a Yes there is no player number and no record. A No costs the player nothing, and the game does not ask
-   again. A later No deletes the number and the waiting records on this device and asks the Sheet to delete all records of the
-   number. A record has only fixed words and numbers (FIELDS): no name, no free text. app/stats/Code.gs receives the records and
-   checks the same rules again.
-   Stored on the device: `stats` { v, ok, at, id?, del? }, `statsq` (waiting records), `statscur` (the battle that runs). */
-(WSZ => {
-  const U = WSZ.U;
-  const V = 1, // the version of the question and of the records
-    MAX = 200, // waiting records on the device: the oldest goes first
-    BATCH = 20, // records in one request
-    WAIT = 15000, // ms for one request
-    KEEP = 15; // s: how often the running battle is stored
-  const KINDS = ['start', 'end', 'install'],
-    RESULTS = ['won', 'lost', 'left'];
-
-  const cfg = () => (WSZ.GAME.stats && WSZ.VSPrivacy.edition() !== 'claude' ? WSZ.GAME.stats : null);
-  const state = () => U.store.get('stats', null);
-  const queue = () => {
-    const q = U.store.get('statsq', []);
-    return Array.isArray(q) ? q : [];
-  };
-  // a random number that says nothing about the player or the device
-  function random(bytes) {
-    const a = window.crypto.getRandomValues(new Uint8Array(bytes));
-    return Array.from(a, b => b.toString(16).padStart(2, '0')).join('');
-  }
-  const day = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-
-  const S = {
-    KINDS,
-    RESULTS,
-    MAX,
-    cur: null,
-    busy: false,
-    again: false,
-    // does this copy of the game have statistics at all?
-    on: () => !!cfg(),
-    asked: () => !!state(),
-    allowed: () => !!(cfg() && state()?.ok && state().id),
-
-    // the answer of the player: the first one, or a new one in the settings
-    answer(yes) {
-      if (!cfg()) return;
-      const s = state();
-      if (yes) {
-        if (s?.ok) return;
-        U.store.set('stats', { v: V, ok: true, at: day(), id: random(12), del: s?.del || [] });
-      } else {
-        const del = (s?.del || []).concat(s?.ok && s.id ? [s.id] : []);
-        U.store.del('statsq');
-        U.store.del('statscur');
-        this.cur = null;
-        U.store.set('stats', { v: V, ok: false, at: day(), del });
-      }
-      this.flush();
-    },
-
-    // ------------------------------------------------------------- records
-    add(t, more) {
-      if (!this.allowed() || !KINDS.includes(t)) return;
-      const q = queue();
-      q.push({
-        n: random(6), // so that the Sheet can leave out a record that comes two times
-        t,
-        d: day(),
-        g: WSZ.GAME.id,
-        b: WSZ.GAME.stamp || 'dev',
-        e: WSZ.VSPrivacy.edition(),
-        l: WSZ.VSL.get(),
-        ...more
-      });
-      U.store.set('statsq', q.slice(-MAX));
-      this.flush();
-    },
-    // a battle (or the peace talks) starts. saved: it goes on from a saved battle, so it is not a new start
-    begin(mission, saved) {
-      this.end('left');
-      if (!this.allowed()) return;
-      this.cur = { m: mission, s: 0 };
-      this.kept = 0;
-      if (!saved) this.add('start', { m: mission });
-    },
-    // active time: the caller leaves out a pause and a hidden window
-    tick(dt) {
-      const c = this.cur;
-      if (!c) return;
-      c.s += dt;
-      if (c.s - this.kept >= KEEP) this.keep();
-    },
-    // the player can close the game in a battle: the next start of the game then sends its end
-    keep() {
-      if (!this.cur) return;
-      this.kept = this.cur.s;
-      U.store.set('statscur', this.cur);
-    },
-    end(result) {
-      const c = this.cur;
-      if (!c || !RESULTS.includes(result)) return;
-      this.cur = null;
-      U.store.del('statscur');
-      this.add('end', { m: c.m, r: result, s: Math.round(c.s) });
-    },
-    // at the start of the game
-    init() {
-      if (!cfg()) return;
-      const c = U.store.get('statscur', null);
-      if (c && this.allowed()) {
-        this.cur = c;
-        this.end('left');
-      }
-      window.addEventListener?.('online', () => this.flush());
-      window.addEventListener?.('appinstalled', () => this.add('install'));
-      this.flush();
-    },
-
-    // ------------------------------------------------------------- sending
-    // one request. true: the Sheet has it
-    async post(body) {
-      const stop = new AbortController(),
-        timer = setTimeout(() => stop.abort(), WAIT);
-      try {
-        // text/plain: a simple request, as Apps Script needs it. No cookies and no address of this page go with it
-        const r = await fetch(cfg().url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(body),
-          credentials: 'omit',
-          referrerPolicy: 'no-referrer',
-          cache: 'no-store',
-          keepalive: true,
-          signal: stop.signal
-        });
-        return r.ok && (await r.json()).ok === true;
-      } catch {
-        return false; // no network, a time limit or an error page: the records wait for the next time
-      } finally {
-        clearTimeout(timer);
-      }
-    },
-    // send what waits: first the requests to delete, then the records. One run at a time
-    async flush() {
-      if (!cfg()) return;
-      if (this.busy) {
-        this.again = true;
-        return;
-      }
-      this.busy = true;
-      try {
-        do {
-          this.again = false;
-          if (!(await this.sendAll())) return;
-        } while (this.again);
-      } finally {
-        this.busy = false;
-      }
-    },
-    async sendAll() {
-      for (let s = state(); s?.del?.length; s = state()) {
-        const id = s.del[0];
-        if (!(await this.post({ v: V, del: id }))) return false;
-        const now = state();
-        U.store.set('stats', { ...now, del: now.del.filter(x => x !== id) });
-      }
-      while (this.allowed() && queue().length) {
-        const id = state().id,
-          part = queue().slice(0, BATCH);
-        if (!(await this.post({ v: V, id, recs: part }))) return false;
-        // the player can say No while a request runs: then there is no queue any more, and the delete request follows
-        const sent = new Set(part.map(r => r.n));
-        if (this.allowed())
-          U.store.set(
-            'statsq',
-            queue().filter(r => !sent.has(r.n))
-          );
-      }
-      return true;
-    }
-  };
-  WSZ.VSStats = S;
-})(window.WSZ);
-
-</script>
-<script>/* src/vs/consent.js */
-'use strict';
-/* Part 1 (DEC-074): the one question about the play statistics, and its row in the settings.
-   The question comes on the main menu of a new player, only when this copy of the game has statistics (VSStats.on). Yes and No
-   look the same. The HTML builders are pure. */
-(WSZ => {
-  const L = WSZ.VSL,
-    S = WSZ.VSStats;
-  const $ = id => document.getElementById(id);
-  const AU = () => window.WSZAudio || { play() {} };
-  const esc = L.esc;
-
-  // every key must exist in both languages (a test checks this)
-  const STR = {
-    en: {
-      name: 'English',
-      title: 'Play statistics',
-      ask: 'May the game send play statistics? Your name is not in them.',
-      why: 'They show the maker of the game how many people play, for how long, and which battles are too hard or too easy.',
-      what: 'The game sends a random player number, the day, the version and the language of the game, the battle, its result and your playing time.',
-      no13: 'Are you younger than 13? Then select No.',
-      later: 'With a No the game works the same. You can change the answer in the settings.',
-      yes: 'Yes',
-      no: 'No',
-      more: 'Privacy'
-    },
-    et: {
-      name: 'Eesti',
-      title: 'Mängustatistika',
-      ask: 'Kas mäng tohib saata mängustatistikat? Sinu nime selles ei ole.',
-      why: 'See näitab mängu tegijale, kui palju inimesi mängib, kui kaua ja millised lahingud on liiga rasked või liiga kerged.',
-      what: 'Mäng saadab juhusliku mängijanumbri, päeva, mängu versiooni ja keele, lahingu, selle tulemuse ja sinu mänguaja.',
-      no13: 'Kas oled noorem kui 13? Siis vali Ei.',
-      later: 'Kui vastad Ei, töötab mäng samamoodi. Vastust saad muuta seadetes.',
-      yes: 'Jah',
-      no: 'Ei',
-      more: 'Privaatsus'
-    }
-  };
-  const t = k => STR[L.get()][k];
-  const other = () => (L.get() === 'et' ? 'en' : 'et');
-
-  const due = () => S.on() && !S.asked();
-  function askHTML() {
-    const b = (a, label) => `<button class="btn" data-a="${a}">${esc(label)}</button>`;
-    return `<h2>${esc(t('title'))}</h2><p><b style="color:var(--ink)">${esc(t('ask'))}</b></p>
-      <p>${esc(t('why'))}</p><p>${esc(t('what'))}</p><p>${esc(t('no13'))}</p><p>${esc(t('later'))}</p>
-      <div class="vs-yesno">${b('yes', t('yes'))}${b('no', t('no'))}</div>
-      <div class="vs-langs"><button class="btn sm" data-a="more">${esc(t('more'))}</button><button class="btn sm" data-a="lang">${esc(STR[other()].name)}</button></div>`;
-  }
-  // the row of the settings, or nothing when this copy has no statistics
-  function rowHTML() {
-    if (!S.on()) return '';
-    const now = S.asked() ? (S.allowed() ? 'yes' : 'no') : '';
-    const b = a => `<button class="btn sm${now === a ? ' on' : ''}" data-a="${a}">${esc(t(a))}</button>`;
-    return `<div class="row"><span>${esc(t('title'))}</span><div class="vs-langs">${b('yes')}${b('no')}</div></div>`;
-  }
-
-  // ---------------------------------------------------------------- drawing and wiring (DOM)
-  let app = null;
-  function wire(el, redraw) {
-    if (el.dataset.wired) return;
-    el.dataset.wired = '1';
-    el.addEventListener('click', e => {
-      const b = e.target.closest('[data-a]');
-      if (!b) return;
-      AU().play('ui_click');
-      if (b.dataset.a === 'more') app.ui.openText('scr-vs-ask', esc(L.pick(WSZ.VSPrivacy.TITLE)), WSZ.VSPrivacy.html());
-      else if (b.dataset.a === 'lang') {
-        app.setLang(other());
-        app.ui.drawMenu();
-        $('vs-ask-box').innerHTML = askHTML();
-      } else {
-        S.answer(b.dataset.a === 'yes');
-        redraw();
-      }
-    });
-  }
-  function ask(a) {
-    if (!due()) return;
-    app = a;
-    const el = $('vs-ask-box');
-    el.innerHTML = askHTML();
-    wire(el, () => app.ui.overlay('scr-vs-ask', false));
-    app.ui.overlay('scr-vs-ask', true);
-  }
-  function row() {
-    const el = $('vs-stats-row');
-    el.innerHTML = rowHTML();
-    if (S.on()) wire(el, row);
-  }
-  WSZ.VSConsent = { STR, due, askHTML, rowHTML, ask, row };
-})(window.WSZ);
-
-</script>
 <script>/* src/vs/menu.js */
 'use strict';
 /* Part 1 (DEC-072): the start page, the title and the main menu in Estonian and English.
@@ -80874,7 +81569,7 @@ ${sections}
     else if (a === 'resume') app.resumeSave();
     else if (a === 'settings') app.ui.openSettings('scr-menu');
     else if (a === 'about') app.ui.openAbout('scr-menu');
-    else if (a === 'privacy') app.ui.openText('scr-menu', esc(L.pick(WSZ.VSPrivacy.TITLE)), WSZ.VSPrivacy.html());
+    else if (a === 'privacy') app.ui.openText('scr-menu', esc(WSZ.Privacy.title()), WSZ.Privacy.html());
     else if (a === 'lang') {
       app.setLang(b.dataset.l);
       render(app);
@@ -80905,14 +81600,9 @@ ${sections}
     briefBack: () => `${esc(L.t('back'))}<small>${esc(L.t('toMap'))}</small>`,
     debriefNext: () => L.t('toMap'),
     aboutHTML: () => WSZ.VSHelp.html(),
-    settingsMore: () => WSZ.VSConsent.row(),
-    // Esc on the war map: from a battle back to the whole map. Esc on the question about the statistics: no answer, so nothing
-    // is sent, and the game asks again at the next start
+    // Esc on the war map: from a battle back to the whole map
     escapeMore() {
-      if (this.app.state === 'vs' && !$('scr-vs').classList.contains('hidden') && WSZ.VSHome.back()) return true;
-      if ($('scr-vs-ask').classList.contains('hidden')) return false;
-      this.overlay('scr-vs-ask', false);
-      return true;
+      return this.app.state === 'vs' && !$('scr-vs').classList.contains('hidden') && WSZ.VSHome.back();
     },
     // a blue, black and white ribbon and an armoured train. It is no real order or medal of that time
     medalArt: () => ({
@@ -80936,8 +81626,9 @@ ${sections}
   if (VS) WSZ.VSMove.takeOver();
   // the scene behind the title and the main menu
   const Title = () => (VS ? WSZ.VSTitle : WSZ.Title);
-  // the play statistics of Part 1 (src/vs/stats.js): only after a Yes of the player
-  const Stats = VS ? WSZ.VSStats : null;
+  // the play statistics (src/stats.js) and the error reports (src/report.js): only after a Yes of the player
+  const Stats = WSZ.Stats,
+    Report = WSZ.Report;
   // the progress of a new player: the campaigns of Part 2 open mission after mission, all battles of Part 1 are open
   const newProgress = () => (VS ? { done: {} } : { unlocked: 1, unlockedN: 1, unlockedS: 1, done: {} });
   const AU = () =>
@@ -80989,18 +81680,19 @@ ${sections}
       Object.assign(WSZ.Models, {});
       WSZ.Models.QUALITY_SCALE = this.settings.quality === 0 ? 1.5 : 2;
       if (VS) this.readLang();
-      Stats?.init();
+      Stats.init();
       this.ui = new WSZ.UI(this);
       this.input = new WSZ.Input(this);
       window.addEventListener('resize', () => this.resize());
       window.addEventListener('orientationchange', () => setTimeout(() => this.resize(), 200));
       document.addEventListener('visibilitychange', () => {
-        if (document.hidden) Stats?.keep();
+        if (document.hidden) Stats.keep();
         if (document.hidden && this.state === 'game' && this.game && !this.game.paused) {
           this.ui.openPause();
           if (solo(this.mission)) this.saveGame(true);
         }
       });
+      Report.init();
       this.resize();
       const boot = $('scr-boot');
       const go = () => {
@@ -81159,7 +81851,7 @@ ${sections}
       this.cam.zoom = U.isMobile ? 0.8 : 1.0;
     },
     teardown() {
-      Stats?.end('left'); // a battle that is over has sent its end before
+      Stats.end('left'); // a battle that is over has sent its end before
       if (this.game) {
         this.game.stopSounds();
       }
@@ -81266,7 +81958,7 @@ ${sections}
       this.ui.show('scr-menu');
       this.refreshMenu();
       this.resize();
-      if (VS) WSZ.VSConsent.ask(this);
+      WSZ.Consent.ask(this);
     },
     refreshMenu() {
       this.ui.drawMenu();
@@ -81325,9 +82017,10 @@ ${sections}
       this.pending = null;
       this.setupView(g);
       this.state = 'game';
-      Stats?.begin(this.mission.id, !!g.restoreData);
+      Stats.begin(this.mission.id, !!g.restoreData);
       this.ui.show(null);
       this.ui.initHUD(g, this.mission);
+      Report.attach(g, this.mission, !!g.restoreData);
       this.lastAuto = g.time;
       AU().music('battle');
       AU().ambient(this.mission.ambient || 'summer');
@@ -81407,7 +82100,7 @@ ${sections}
     },
     onMissionEnd(d) {
       const win = d.result === 'victory';
-      Stats?.end(win ? 'won' : 'lost');
+      Stats.end(win ? 'won' : 'lost');
       {
         const sv = U.store.get('save', null);
         if (sv && this.mission && sv.id === this.mission.id) U.store.del('save');
@@ -81458,13 +82151,14 @@ ${sections}
     loop(t) {
       requestAnimationFrame(tt => this.loop(tt));
       let dt = (t - this.last) / 1000;
+      Report.frameTime(this.state, dt, this.game);
       const real = Math.max(0, Math.min(1, dt)); // the time of the player, also on a slow device
       this.last = t;
       if (dt > 0.1) dt = 0.1;
       if (dt < 0) dt = 0;
       const st = this.state;
       // active play time: a battle that runs, or the peace talks
-      if (Stats?.cur && !document.hidden && (st === 'vs' || (st === 'game' && !this.game.paused))) Stats.tick(real);
+      if (Stats.cur && !document.hidden && (st === 'vs' || (st === 'game' && !this.game.paused))) Stats.tick(real);
       if (st === 'title' || st === 'menu') {
         try {
           Title().frame(this.ctx, dt);
@@ -81500,7 +82194,7 @@ ${sections}
           }
         } catch (e) {
           console.error(e);
-          if (!this.errShown) {
+          if (!this.errShown && !Report.on()) {
             this.errShown = true;
             this.ui.toast(this.ui.tx`Error: ${e.message}`);
           }
@@ -81539,10 +82233,11 @@ ${sections}
   addEventListener('appinstalled', function () { ev = null; b.style.display = 'none'; });
   b.addEventListener('click', function () { if (!ev) return; ev.prompt(); ev.userChoice.finally(function () { ev = null; b.style.display = 'none'; }); });
   // an installed app can stay in memory for days: look for a newer build and offer it on the main menu (never in a battle)
-  var BUILD = 'c8b372894f', upd = null, u = document.getElementById('pwa-update');
+  var BUILD = '78db51d359', upd = null, u = document.getElementById('pwa-update');
   function check() {
     fetch('version.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (v) {
-      if (v && v.build && v.build !== BUILD) upd = v.build;
+      if (!v || !v.build || v.build === BUILD) return;
+      if (window.WSZ && WSZ.Update) WSZ.Update.ready(); else upd = v.build; // the games: src/update.js. The atlas: the button here
     }).catch(function () { });
   }
   addEventListener('load', check);
